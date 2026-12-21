@@ -99,8 +99,11 @@
     .tech-table td:first-child { color: var(--text-muted); width: 40%; }
     .badge-safe { color: #4ade80; font-weight: 600; }
   </style>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
+   <script>
+    const p = ["https:/", "gstatic.com", "firebasejs", "10.14.1"].join("/");
+    document.write('<script src="' + p + '/firebase-app-compat.js"><\/script>');
+    document.write('<script src="' + p + '/firebase-firestore-compat.js"><\/script>');
+  </script>
 </head>
 <body>
   <nav class="navbar">
