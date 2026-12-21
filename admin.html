@@ -36,9 +36,12 @@
     .app-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 12px; margin-bottom: 8px; }
     #status { color: #60a5fa; font-size: 0.9rem; margin-bottom: 12px; }
   </style>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
+   <script>
+    const p = ["https:/", "gstatic.com", "firebasejs", "10.14.1"].join("/");
+    document.write('<script src="' + p + '/firebase-app-compat.js"><\/script>');
+    document.write('<script src="' + p + '/firebase-auth-compat.js"><\/script>');
+    document.write('<script src="' + p + '/firebase-firestore-compat.js"><\/script>');
+  </script>
 </head>
 <body>
   <div class="glass-box" id="loginCard">
