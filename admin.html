@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GenZ Developer Console</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #1e1b4b, #050814 65%);
+      color: #f8fafc;
+      max-width: 520px;
+      margin: auto;
+      padding: 20px;
+    }
+    .glass-box {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 14px; }
+    input, select, textarea, button {
+      width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(15, 23, 42, 0.75); color: #fff; font-size: 0.92rem;
+    }
+    button { background: #2563eb; border: none; font-weight: 600; cursor: pointer; }
+    .btn-green { background: #16a34a; }
+    .btn-red { background: #dc2626; padding: 8px 12px; width: auto; margin: 0; font-size: 0.8rem; }
+    .hidden { display: none; }
+    .app-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 12px; margin-bottom: 8px; }
+    #status { color: #60a5fa; font-size: 0.9rem; margin-bottom: 12px; }
+  </style>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+</head>
+<body>
+  <div class="glass-box" id="loginCard">
+    <h1>GenZ Developer Login</h1>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Admin Email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button type="submit">Sign In to Console</button>
+    </form>
+  </div>
+
+  <div id="consoleArea" class="hidden">
+    <div class="glass-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h1 style="margin:0;">Publish New App</h1>
+        <button id="logoutBtn" style="width:auto; padding:8px 14px; background:#475569; margin:0;">Logout</button>
+      </div>
+      <p id="status"></p>
+      <form id="publishForm">
+        <input id="name" placeholder="App Name (e.g. Melvi Music)" required>
+        <input id="packageName" placeholder="Package Name (e.g. com.melvi.music)" required>
+        <input id="developer" value="Md Asif Ali" placeholder="Developer Name" required>
+        <div style="display:flex; gap:8px;">
+          <input id="version" placeholder="Version (e.g. 1.0.0)" required>
+          <input id="size" placeholder="Size (e.g. 23.6 MB)" required>
+        </div>
+        <select id="category">
+          <option value="Music">Music</option>
+          <option value="Tools">Tools</option>
+          <option value="Productivity">Productivity</option>
+          <option value="Games">Games</option>
+        </select>
+        <input id="iconUrl" type="url" placeholder="App Icon URL (Cloudinary https://...)" required>
+        <input id="apkUrl" type="url" placeholder="APK Download URL (GitHub Release https://...)" required>
+        <input id="screenshots" placeholder="Screenshots URLs (comma separated https://..., https://...)">
+        <textarea id="description" rows="4" placeholder="Full App Description & Features" required></textarea>
+        <button type="submit" class="btn-green">Publish App Live</button>
+      </form>
+    </div>
+
+    <div class="glass-box">
+      <h2 style="font-size:1.1rem; margin-bottom:12px;">Live Apps on Store</h2>
+      <div id="appsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKnL_R-Q78oRRW0Vd4upH41pqbt25kd_s",
+      authDomain: "genz-app-store.firebaseapp.com",
+      projectId: "genz-app-store",
+      storageBucket: "genz-app-store.firebasestorage.app",
+      messagingSenderId: "392885172997",
+      appId: "1:392885172997:web:9f0a5f1f9f54cdc7156c"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const status = document.getElementById("status");
+
+    auth.onAuthStateChanged(user => {
+      document.getElementById("loginCard").classList.toggle("hidden", Boolean(user));
+      document.getElementById("consoleArea").classList.toggle("hidden", !user);
+      if (user) loadApps();
+    });
+
+    document.getElementById("loginForm").onsubmit = async e => {
+      e.preventDefault();
+      try {
+        await auth.signInWithEmailAndPassword(
+          document.getElementById("email").value.trim(),
+          document.getElementById("password").value
+        );
+      } catch (err) { alert(err.message); }
+    };
+
+    document.getElementById("logoutBtn").onclick = () => auth.signOut();
+
+    document.getElementById("publishForm").onsubmit = async e => {
+      e.preventDefault();
+      status.textContent = "Publishing...";
+      try {
+        await db.collection("apps").add({
+          name: document.getElementById("name").value.trim(),
+          packageName: document.getElementById("packageName").value.trim(),
+          developer: document.getElementById("developer").value.trim(),
+          version: document.getElementById("version").value.trim(),
+          size: document.getElementById("size").value.trim(),
+          category: document.getElementById("category").value,
+          iconUrl: document.getElementById("iconUrl").value.trim(),
+          apkUrl: document.getElementById("apkUrl").value.trim(),
+          screenshots: document.getElementById("screenshots").value.trim(),
+          description: document.getElementById("description").value.trim(),
+          createdAt: Date.now()
+        });
+        document.getElementById("publishForm").reset();
+        status.textContent = "✓ App is now live on GenZ Store!";
+        loadApps();
+      } catch (err) { status.textContent = "Error: " + err.message; }
+    };
+
+    async function loadApps() {
+      const snap = await db.collection("apps").orderBy("createdAt", "desc").get();
+      const list = document.getElementById("appsList");
+      list.innerHTML = "";
+      snap.forEach(d => {
+        const data = d.data();
+        const row = document.createElement("div");
+        row.className = "app-row";
+        row.innerHTML = `<div><strong>${data.name}</strong> <span style="font-size:0.8rem;color:#94a3b8;">v${data.version}</span></div>`;
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-red";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = async () => {
+          await db.collection("apps").doc(d.id).delete();
+          loadApps();
+        };
+        row.appendChild(delBtn);
+        list.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
