@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenZ App Store - Official Android APKs</title>
+  <meta name="description" content="Download verified Android APK apps directly from GenZ App Store with security details and fast downloads.">
+  <style>
+    :root {
+      --bg-dark: #050814;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.25);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.2), transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding: 16px;
+      max-width: 1040px;
+      margin: auto;
+    }
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-top: 1px solid var(--glass-highlight);
+      border-radius: 22px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; }
+    .brand-badge { background: linear-gradient(135deg, #3b82f6, #8b5cf6); padding: 4px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .search-box {
+      width: 100%; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      color: #fff; font-size: 0.95rem; outline: none;
+    }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 8px 16px; border-radius: 99px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+      color: var(--text-muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .pill.active, .pill:hover { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: var(--glass-highlight); }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--glass-bg); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border); border-top: 1px solid var(--glass-highlight); border-radius: 22px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4); }
+    .card-top { display: flex; gap: 14px; align-items: center; }
+    .card-top img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); }
+    .card-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 3px; }
+    .card-meta { font-size: 0.8rem; color: var(--text-muted); }
+    .card-desc { font-size: 0.88rem; color: #cbd5e1; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .btn-get {
+      background: rgba(59, 130, 246, 0.85); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 16px; border-radius: 14px; font-weight: 600; font-size: 0.9rem; text-align: center;
+      text-decoration: none; box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); z-index: 100; display: none; justify-content: center; align-items: flex-end; padding: 12px;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid var(--glass-highlight); border-radius: 26px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .close-btn { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
+    .screenshots-row { display: flex; gap: 10px; overflow-x: auto; margin: 16px 0; padding-bottom: 6px; }
+    .screenshots-row img { height: 220px; border-radius: 14px; border: 1px solid var(--glass-border); object-fit: cover; }
+    .tech-table { width: 100%; border-collapse: collapse; margin-top: 16px; background: rgba(255, 255, 255, 0.04); border-radius: 14px; overflow: hidden; font-size: 0.85rem; }
+    .tech-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .tech-table td:first-child { color: var(--text-muted); width: 40%; }
+    .badge-safe { color: #4ade80; font-weight: 600; }
+  </style>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">GenZ Store <span class="brand-badge">Official</span></div>
+    <span style="font-size:0.82rem; color:var(--text-muted);">Direct APKs</span>
+  </nav>
+  <section class="controls">
+    <input id="search" class="search-box" type="search" placeholder="Search apps, music players, tools...">
+    <div class="pills" id="categoryPills">
+      <button class="pill active" data-cat="All">All</button>
+      <button class="pill" data-cat="Music">Music</button>
+      <button class="pill" data-cat="Tools">Tools</button>
+      <button class="pill" data-cat="Productivity">Productivity</button>
+      <button class="pill" data-cat="Games">Games</button>
+    </div>
+  </section>
+  <main id="grid">Loading apps...</main>
+
+  <div class="modal-backdrop" id="appModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="card-top">
+          <img id="mIcon" src="" alt="App Icon">
+          <div>
+            <h2 id="mName" style="font-size:1.3rem;">App Name</h2>
+            <div id="mDev" class="card-meta">Developer</div>
+            <div id="mMeta" class="card-meta" style="margin-top:2px;">v1.0 • 20 MB</div>
+          </div>
+        </div>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+      <a id="mDownloadBtn" class="btn-get" href="#" style="display:block; padding:13px; font-size:1rem;">Download APK</a>
+      <div class="screenshots-row" id="mScreenshots"></div>
+      <h3 style="font-size:1rem; margin-top:14px; margin-bottom:6px;">About this app</h3>
+      <p id="mDesc" style="font-size:0.9rem; color:#cbd5e1; line-height:1.55; white-space:pre-line;"></p>
+      <h3 style="font-size:1rem; margin-top:18px;">Technical Information</h3>
+      <table class="tech-table">
+        <tr><td>Package Name</td><td id="mPkg">-</td></tr>
+        <tr><td>Category</td><td id="mCat">-</td></tr>
+        <tr><td>Version</td><td id="mVer">-</td></tr>
+        <tr><td>File Size</td><td id="mSize">-</td></tr>
+        <tr><td>Security Status</td><td class="badge-safe">✓ Verified Safe Build</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKnL_R-Q78oRRW0Vd4upH41pqbt25kd_s",
+      authDomain: "genz-app-store.firebaseapp.com",
+      projectId: "genz-app-store",
+      storageBucket: "genz-app-store.firebasestorage.app",
+      messagingSenderId: "392885172997",
+      appId: "1:392885172997:web:9f0a5f1f9f54cdc7156c"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const modal = document.getElementById("appModal");
+    let allApps = [];
+    let selectedCategory = "All";
+
+    function esc(s = "") { return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+    function safeUrl(u = "") { return /^https:\/\//i.test(u.trim()) ? u.trim() : "#"; }
+
+    function openDetail(item) {
+      document.getElementById("mIcon").src = safeUrl(item.iconUrl);
+      document.getElementById("mName").textContent = item.name || "App";
+      document.getElementById("mDev").textContent = "By " + (item.developer || "Md Asif Ali");
+      document.getElementById("mMeta").textContent = `v${item.version} • ${item.size}`;
+      document.getElementById("mDownloadBtn").href = safeUrl(item.apkUrl);
+      document.getElementById("mDownloadBtn").textContent = `Download APK (${item.size})`;
+      document.getElementById("mDesc").textContent = item.description || "";
+      document.getElementById("mPkg").textContent = item.packageName || "com.genz.app";
+      document.getElementById("mCat").textContent = item.category || "Tools";
+      document.getElementById("mVer").textContent = item.version || "1.0";
+      document.getElementById("mSize").textContent = item.size || "-";
+
+      const ssBox = document.getElementById("mScreenshots");
+      ssBox.innerHTML = "";
+      (item.screenshots || "").split(",").map(s => s.trim()).filter(Boolean).forEach(url => {
+        if (/^https:\/\//i.test(url)) {
+          const img = document.createElement("img");
+          img.src = url;
+          ssBox.appendChild(img);
+        }
+      });
+      modal.classList.add("open");
+    }
+
+    document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
+    modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const filtered = allApps.filter(a => {
+        const matchCat = selectedCategory === "All" || (a.category || "").toLowerCase() === selectedCategory.toLowerCase();
+        const matchText = (a.name || "").toLowerCase().includes(term) || (a.description || "").toLowerCase().includes(term);
+        return matchCat && matchText;
+      });
+      if (!filtered.length) { grid.innerHTML = "<p style='color:var(--text-muted);'>No apps published yet.</p>"; return; }
+      grid.innerHTML = "";
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <img src="${esc(safeUrl(item.iconUrl))}" alt="${esc(item.name)}">
+            <div>
+              <div class="card-title">${esc(item.name)}</div>
+              <div class="card-meta">v${esc(item.version)} • ${esc(item.size)} • ${esc(item.category)}</div>
+            </div>
+          </div>
+          <p class="card-desc">${esc(item.description)}</p>
+          <a class="btn-get" href="${esc(safeUrl(item.apkUrl))}" onclick="event.stopPropagation()">Get APK</a>
+        `;
+        card.onclick = () => openDetail(item);
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.cat;
+        render();
+      };
+    });
+
+    search.addEventListener("input", render);
+
+    db.collection("apps").orderBy("createdAt", "desc").get()
+      .then(snap => {
+        allApps = snap.docs.map(d => d.data());
+        render();
+      })
+      .catch(err => {
+        grid.textContent = "Error loading store: " + err.message;
+      });
+  </script>
+</body>
+</html>
