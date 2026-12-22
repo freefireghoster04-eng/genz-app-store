@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>GenZ Developer Console - 100% Auto Upload</title>
+  <title>GenZ Developer Console - Fast Auto Upload</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
@@ -61,7 +61,7 @@
   <div id="consoleArea" class="hidden">
     <div class="glass-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <h1 style="margin:0;">Auto App Publisher</h1>
+        <h1 style="margin:0;">Fast App Publisher</h1>
         <div class="top-actions">
           <button id="tokenBtn" class="btn-small" type="button">Set Token</button>
           <button id="logoutBtn" class="btn-small" type="button">Logout</button>
@@ -159,10 +159,7 @@
       return data.secure_url;
     }
 
-    async function uploadApkToGitHub(file, appName, version) {
-      const token = getGitHubToken(false);
-      if (!token) throw new Error("GitHub Token missing. Click 'Set Token' button above.");
-
+    async function uploadApkToGitHub(file, appName, version, token) {
       const safeFileName = appName.toLowerCase().replace(/[^a-z0-9]/g, "-") + "-v" + version + "-" + Date.now() + ".apk";
       const filePath = "apks/" + safeFileName;
       const apiUrl = ["https:/", "api." + "github.com", "repos", GITHUB_OWNER, GITHUB_REPO, "contents", filePath].join("/");
@@ -188,7 +185,13 @@
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "APK upload failed");
+      if (!res.ok) {
+        if (res.status === 401) {
+          localStorage.removeItem("gh_token");
+          throw new Error("Bad credentials — Click 'Set Token' above and paste a fresh GitHub Token.");
+        }
+        throw new Error(data.message || "APK upload failed");
+      }
       return ["https:/", "raw." + "githubusercontent.com", GITHUB_OWNER, GITHUB_REPO, "main", filePath].join("/");
     }
 
@@ -215,25 +218,28 @@
 
     document.getElementById("publishForm").onsubmit = async e => {
       e.preventDefault();
+      const token = getGitHubToken(false);
+      if (!token) {
+        status.textContent = "Error: Click 'Set Token' above and paste your GitHub Token first.";
+        return;
+      }
+
       submitBtn.disabled = true;
       try {
         const appName = document.getElementById("name").value.trim();
         const version = document.getElementById("version").value.trim();
-
-        status.textContent = "1/4 Uploading App Icon...";
-        const iconUrl = await uploadImageToCloudinary(document.getElementById("iconFile").files[0]);
-
         const shotFiles = Array.from(document.getElementById("screenshotFiles").files);
-        const shotUrls = [];
-        for (let i = 0; i < shotFiles.length; i++) {
-          status.textContent = `2/4 Uploading Screenshot ${i + 1} of ${shotFiles.length}...`;
-          shotUrls.push(await uploadImageToCloudinary(shotFiles[i]));
-        }
 
-        status.textContent = "3/4 Auto-Uploading APK to GitHub (please wait)...";
-        const apkUrl = await uploadApkToGitHub(document.getElementById("apkFile").files[0], appName, version);
+        status.textContent = "1/3 Uploading Icon & " + shotFiles.length + " Screenshots together...";
+        const [iconUrl, shotUrls] = await Promise.all([
+          uploadImageToCloudinary(document.getElementById("iconFile").files[0]),
+          Promise.all(shotFiles.map(file => uploadImageToCloudinary(file)))
+        ]);
 
-        status.textContent = "4/4 Publishing to GenZ App Store...";
+        status.textContent = "2/3 Uploading APK (" + document.getElementById("size").value + ")... Please wait 15-20s";
+        const apkUrl = await uploadApkToGitHub(document.getElementById("apkFile").files[0], appName, version, token);
+
+        status.textContent = "3/3 Publishing to GenZ App Store...";
         await db.collection("apps").add({
           name: appName,
           packageName: document.getElementById("packageName").value.trim(),
@@ -249,7 +255,7 @@
         });
 
         document.getElementById("publishForm").reset();
-        status.textContent = "✓ 100% Auto-Uploaded & Live on GenZ App Store!";
+        status.textContent = "✓ Fast Uploaded & Live on GenZ App Store!";
         loadApps();
       } catch (err) {
         status.textContent = "Error: " + err.message;
