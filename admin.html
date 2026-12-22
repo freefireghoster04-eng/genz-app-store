@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>GenZ Developer Console</title>
+  <title>GenZ Developer Console - 100% Auto Upload</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
@@ -59,7 +59,7 @@
   <div id="consoleArea" class="hidden">
     <div class="glass-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h1 style="margin:0;">Publish App Live</h1>
+        <h1 style="margin:0;">100% Auto App Publisher</h1>
         <button id="logoutBtn" style="width:auto; padding:8px 14px; background:#475569; margin:0;">Logout</button>
       </div>
       <p id="status"></p>
@@ -68,8 +68,8 @@
         <input id="packageName" placeholder="Package Name (e.g. com.melvi.music)" required>
         <input id="developer" value="Md Asif Ali" placeholder="Developer Name" required>
         <div style="display:flex; gap:8px;">
-          <input id="version" placeholder="Version (e.g. 1.0.0)" required>
-          <input id="size" placeholder="Size (e.g. 23.6 MB)" required>
+          <input id="version" placeholder="Version (e.g. 1.0.1)" required>
+          <input id="size" placeholder="Size (auto-detects)" required>
         </div>
         <select id="category">
           <option value="Music">Music</option>
@@ -78,17 +78,17 @@
           <option value="Games">Games</option>
         </select>
 
-        <label>1. Select App Icon (Auto-Uploads)</label>
+        <label>1. Select App Icon (PNG/JPG)</label>
         <input id="iconFile" type="file" accept="image/*" required>
 
-        <label>2. Select Screenshots / Poster (Auto-Uploads)</label>
+        <label>2. Select Screenshots / Poster (Multiple Allowed)</label>
         <input id="screenshotFiles" type="file" accept="image/*" multiple>
 
-        <label>3. Paste GitHub Release APK Direct Link (Unlimited Size)</label>
-        <input id="apkUrl" type="url" placeholder="https://github.com" required>
+        <label>3. Select APK File (Up to 2 GB — Auto Uploads to GitHub)</label>
+        <input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required>
 
         <textarea id="description" rows="4" placeholder="Full App Description & Features" required></textarea>
-        <button id="submitBtn" type="submit" class="btn-green">Upload Images &amp; Publish Live</button>
+        <button id="submitBtn" type="submit" class="btn-green">Upload Everything &amp; Publish Live</button>
       </form>
     </div>
 
@@ -101,6 +101,10 @@
   <script>
     const CLOUD_NAME = "ezr0ejpt";
     const UPLOAD_PRESET = "genz_preset";
+    const GITHUB_OWNER = "freefireghoster04-eng";
+    const GITHUB_REPO = "genz-app-store";
+ const GITHUB_TOKEN = localStorage.getItem("gh_token") || prompt("Enter your GitHub Token (saves on this device only):");
+if (GITHUB_TOKEN) localStorage.setItem("gh_token", GITHUB_TOKEN.trim());
 
     const firebaseConfig = {
       apiKey: "AIzaSyDKnL_R-Q78oRRW0Vd4upH41pqbt25kd_s",
@@ -117,6 +121,13 @@
     const status = document.getElementById("status");
     const submitBtn = document.getElementById("submitBtn");
 
+    document.getElementById("apkFile").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (f) {
+        document.getElementById("size").value = (f.size / (1024 * 1024)).toFixed(1) + " MB";
+      }
+    });
+
     async function uploadImageToCloudinary(file) {
       const url = ["https:/", "api." + "cloudinary.com", "v1_1", CLOUD_NAME, "image", "upload"].join("/");
       const fd = new FormData();
@@ -126,6 +137,38 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || "Image upload failed");
       return data.secure_url;
+    }
+
+    async function uploadApkToGitHub(file, appName, version) {
+      const apiBase = ["https:/", "api." + "github.com", "repos", GITHUB_OWNER, GITHUB_REPO].join("/");
+      const headers = {
+        "Authorization": "Bearer " + GITHUB_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+      const tag = "release-" + Date.now();
+      const relRes = await fetch(apiBase + "/releases", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ tag_name: tag, name: appName + " v" + version })
+      });
+      const relData = await relRes.json();
+      if (!relRes.ok) throw new Error(relData.message || "GitHub release failed");
+
+      const safeFileName = appName.toLowerCase().replace(/[^a-z0-9]/g, "-") + "-v" + version + ".apk";
+      const uploadUrl = relData.upload_url.replace("{?name,label}", "?name=" + encodeURIComponent(safeFileName));
+
+      const assetRes = await fetch(uploadUrl, {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + GITHUB_TOKEN,
+          "Content-Type": "application/vnd.android.package-archive"
+        },
+        body: file
+      });
+      const assetData = await assetRes.json();
+      if (!assetRes.ok) throw new Error(assetData.message || "APK upload failed");
+      return assetData.browser_download_url;
     }
 
     auth.onAuthStateChanged(user => {
@@ -150,33 +193,39 @@
       e.preventDefault();
       submitBtn.disabled = true;
       try {
-        status.textContent = "1/3 Uploading App Icon...";
+        const appName = document.getElementById("name").value.trim();
+        const version = document.getElementById("version").value.trim();
+
+        status.textContent = "1/4 Uploading App Icon...";
         const iconUrl = await uploadImageToCloudinary(document.getElementById("iconFile").files[0]);
 
         const shotFiles = Array.from(document.getElementById("screenshotFiles").files);
         const shotUrls = [];
         for (let i = 0; i < shotFiles.length; i++) {
-          status.textContent = `2/3 Uploading Screenshot ${i + 1} of ${shotFiles.length}...`;
+          status.textContent = `2/4 Uploading Screenshot ${i + 1} of ${shotFiles.length}...`;
           shotUrls.push(await uploadImageToCloudinary(shotFiles[i]));
         }
 
-        status.textContent = "3/3 Publishing to GenZ App Store...";
+        status.textContent = "3/4 Auto-Uploading APK to GitHub (please wait)...";
+        const apkUrl = await uploadApkToGitHub(document.getElementById("apkFile").files[0], appName, version);
+
+        status.textContent = "4/4 Publishing to GenZ App Store...";
         await db.collection("apps").add({
-          name: document.getElementById("name").value.trim(),
+          name: appName,
           packageName: document.getElementById("packageName").value.trim(),
           developer: document.getElementById("developer").value.trim(),
-          version: document.getElementById("version").value.trim(),
+          version: version,
           size: document.getElementById("size").value.trim(),
           category: document.getElementById("category").value,
           iconUrl: iconUrl,
-          apkUrl: document.getElementById("apkUrl").value.trim(),
+          apkUrl: apkUrl,
           screenshots: shotUrls.join(","),
           description: document.getElementById("description").value.trim(),
           createdAt: Date.now()
         });
 
         document.getElementById("publishForm").reset();
-        status.textContent = "✓ MELVI is now LIVE on GenZ App Store!";
+        status.textContent = "✓ 100% Auto-Uploaded & Live on Store!";
         loadApps();
       } catch (err) {
         status.textContent = "Error: " + err.message;
