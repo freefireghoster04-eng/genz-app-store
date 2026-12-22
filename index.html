@@ -3,129 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GenZ App Store - Apps, Games &amp; Music</title>
-  <meta name="description" content="Download official Android apps, games, and music players directly from GenZ App Store.">
+  <title>GenZ Store - Apps, Games &amp; Tools</title>
+  <meta name="description" content="GenZ App Store - Download official Android APKs, play instant mini-games, and manage your apps.">
   <style>
     :root {
-      --glass-white: rgba(255, 255, 255, 0.58);
-      --glass-strong: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --play-green: #01875f;
-      --apple-blue: #007aff;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #007aff;
+      --green: #01875f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
     body {
       min-height: 100vh;
-      background-color: #eef4fb;
+      background-color: #eef5fc;
       background-image:
-        radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.85) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, rgba(221, 214, 254, 0.75) 0px, transparent 50%),
+        radial-gradient(at 12% 10%, rgba(186, 230, 253, 0.85) 0px, transparent 50%),
+        radial-gradient(at 88% 15%, rgba(221, 214, 254, 0.75) 0px, transparent 50%),
         radial-gradient(at 80% 85%, rgba(167, 243, 208, 0.65) 0px, transparent 50%),
         radial-gradient(at 15% 85%, rgba(255, 255, 255, 0.95) 0px, transparent 55%);
       background-attachment: fixed;
-      color: var(--text-dark);
+      color: var(--text);
       padding: 14px;
-      max-width: 1080px;
+      max-width: 1100px;
       margin: auto;
     }
-    .navbar {
-      position: sticky; top: 10px; z-index: 40;
+
+    /* Top Frosted Liquid Glass Header */
+    .topbar {
+      position: sticky; top: 10px; z-index: 50;
       background: var(--glass-strong);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
       border: 1px solid var(--glass-border);
       border-radius: 22px;
       padding: 12px 18px;
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      box-shadow: var(--glass-shadow);
-      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.4px; }
-    .brand-logo {
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+    .logo-badge {
       width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #007aff, #00c6ff);
       color: #fff; display: grid; place-items: center; font-weight: 900;
-      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
     }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-btn {
+      padding: 8px 15px; border-radius: 99px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--text); color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 340px; }
     .search-input {
-      flex: 1; min-width: 210px; max-width: 420px;
-      padding: 10px 16px; border-radius: 99px;
+      width: 100%; padding: 9px 54px 9px 14px; border-radius: 99px;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--text-dark); font-size: 0.92rem; outline: none;
+      background: rgba(255, 255, 255, 0.78); color: var(--text); font-size: 0.88rem; outline: none;
     }
-    .search-input:focus { border-color: var(--apple-blue); background: #fff; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      padding: 9px 18px; border-radius: 99px;
-      background: var(--glass-white); backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      color: var(--text-muted); font-weight: 600; font-size: 0.88rem;
-      cursor: pointer; white-space: nowrap; transition: 0.2s;
+    .kbd-hint {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 0.72rem; color: var(--muted); background: rgba(15,23,42,0.06);
+      padding: 2px 6px; border-radius: 6px; pointer-events: none;
     }
-    .tab.active { background: var(--text-dark); color: #fff; border-color: var(--text-dark); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18); }
+
+    /* Category Pills */
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 7px 16px; border-radius: 99px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); color: var(--muted); font-weight: 600; font-size: 0.84rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* Hero Sponsored Banner */
     .hero-card {
-      background: var(--glass-strong);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      background: var(--glass-strong); backdrop-filter: blur(28px) saturate(200%);
       border: 1px solid var(--glass-border); border-radius: 26px; padding: 18px;
-      margin-bottom: 24px; box-shadow: var(--glass-shadow);
+      margin-bottom: 22px; box-shadow: var(--shadow);
       display: grid; grid-template-columns: 1fr; gap: 16px; cursor: pointer;
     }
     @media (min-width: 720px) { .hero-card { grid-template-columns: 1.3fr 1fr; align-items: center; } }
-    .hero-poster { width: 100%; height: 190px; border-radius: 18px; object-fit: cover; background: linear-gradient(135deg, #bae6fd, #ddd6fe); }
-    .sponsored-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: rgba(0, 122, 255, 0.12); color: var(--apple-blue); margin-bottom: 8px; }
-    .sec-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 26px; }
-    .chart-item {
-      background: var(--glass-white); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+    .hero-poster { width: 100%; height: 185px; border-radius: 18px; object-fit: cover; background: linear-gradient(135deg, #bae6fd, #ddd6fe); }
+    .tag-sp { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: rgba(0, 122, 255, 0.12); color: var(--blue); margin-bottom: 8px; }
+
+    /* App Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card {
+      background: var(--glass-bg); backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--glass-border); border-radius: 20px; padding: 12px 14px;
       display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      cursor: pointer; transition: transform 0.18s ease;
+      cursor: pointer; transition: 0.18s;
     }
-    .chart-item:hover { transform: translateY(-2px); background: var(--glass-strong); }
-    .rank-num { font-weight: 800; font-size: 0.95rem; color: var(--text-muted); width: 18px; text-align: center; }
-    .app-icon { width: 58px; height: 58px; border-radius: 15px; object-fit: cover; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
-    .app-info { flex: 1; min-width: 0; }
-    .app-name { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .app-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-    .btn-install-sm {
-      padding: 8px 16px; border-radius: 99px; background: rgba(0, 122, 255, 0.12); color: var(--apple-blue);
-      font-weight: 700; font-size: 0.84rem; text-decoration: none; border: none; cursor: pointer;
+    .card:hover { transform: translateY(-2px); background: var(--glass-strong); }
+    .rank { font-weight: 800; font-size: 0.92rem; color: var(--muted); width: 18px; text-align: center; }
+    .icon { width: 56px; height: 56px; border-radius: 15px; object-fit: cover; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+    .info { flex: 1; min-width: 0; }
+    .title { font-weight: 700; font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .btn-sm {
+      padding: 8px 15px; border-radius: 99px; background: rgba(0, 122, 255, 0.12); color: var(--blue);
+      font-weight: 700; font-size: 0.82rem; border: none; cursor: pointer;
     }
-    .btn-install-sm:hover { background: var(--apple-blue); color: #fff; }
+    .btn-sm:hover { background: var(--blue); color: #fff; }
+    .btn-lg {
+      display: block; width: 100%; text-align: center; background: var(--green); color: #fff;
+      padding: 12px; border-radius: 14px; font-weight: 700; font-size: 0.96rem; border: none; cursor: pointer;
+    }
+
+    /* Built-in Arena Mini-Games & Tools Section */
+    .widget-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .widget-box {
+      background: var(--glass-strong); backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow);
+    }
+    .widget-box h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .w-input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 8px; background: #fff; }
+    .hidden { display: none !important; }
+
+    /* App Detail Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      z-index: 100; display: none; justify-content: center; align-items: flex-end; padding: 10px;
+      backdrop-filter: blur(14px); z-index: 100; display: none; justify-content: center; align-items: flex-end; padding: 10px;
     }
     @media (min-width: 680px) { .modal-bg { align-items: center; } }
     .modal-bg.open { display: flex; }
     .sheet {
       width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
-      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(32px) saturate(200%); -webkit-backdrop-filter: blur(32px) saturate(200%);
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(32px);
       border: 1px solid #fff; border-radius: 28px; padding: 22px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
     }
-    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 12px 0; margin: 16px 0; border-top: 1px solid rgba(148, 163, 184, 0.25); border-bottom: 1px solid rgba(148, 163, 184, 0.25); }
-    .stat-val { font-weight: 800; font-size: 1rem; }
-    .stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
-    .btn-install-lg {
-      display: block; width: 100%; text-align: center; background: var(--play-green); color: #fff;
-      padding: 13px; border-radius: 14px; font-weight: 700; font-size: 1rem; text-decoration: none; border: none; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.28);
-    }
-    .shots-row { display: flex; gap: 10px; overflow-x: auto; margin: 16px 0; padding-bottom: 6px; }
-    .shots-row img { height: 220px; border-radius: 16px; border: 1px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .review-box { background: rgba(255, 255, 255, 0.65); border: 1px solid #fff; border-radius: 18px; padding: 14px; margin-top: 16px; }
-    .stars-pick { display: flex; gap: 6px; margin: 8px 0; }
-    .star-btn { background: #e2e8f0; border: none; border-radius: 8px; padding: 6px 11px; font-weight: 700; cursor: pointer; color: #475569; }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 12px 0; margin: 14px 0; border-top: 1px solid rgba(148,163,184,0.25); border-bottom: 1px solid rgba(148,163,184,0.25); }
+    .shots-row { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; }
+    .shots-row img { height: 210px; border-radius: 16px; border: 1px solid #fff; }
+    .rev-box { background: rgba(255,255,255,0.65); border: 1px solid #fff; border-radius: 18px; padding: 14px; margin-top: 14px; }
+    .star-btn { background: #e2e8f0; border: none; border-radius: 8px; padding: 5px 10px; font-weight: 700; cursor: pointer; }
     .star-btn.selected { background: #f59e0b; color: #fff; }
-    .rev-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 8px; font-size: 0.88rem; background: #fff; }
-    .rev-item { padding: 10px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.88rem; }
   </style>
   <script>
     const p = ["https:/", "www." + "gstatic.com", "firebasejs", "10.14.1"].join("/");
@@ -134,76 +153,129 @@
   </script>
 </head>
 <body>
-  <header class="navbar">
+
+  <!-- Top Navigation Bar (Arena + Play Store Style) -->
+  <header class="topbar">
     <div class="brand">
-      <div class="brand-logo">G</div>
-      <span>GenZ Play</span>
+      <div class="logo-badge">G</div>
+      <span>GenZ Store</span>
     </div>
-    <input id="searchInput" class="search-input" type="search" placeholder="Search for apps & games...">
+
+    <div class="nav-links">
+      <button class="nav-btn active" data-view="storeView">Store</button>
+      <button class="nav-btn" data-view="gamesView">Games</button>
+      <button class="nav-btn" data-view="myAppsView">Meri Apps</button>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Dhoondo ya likho...">
+      <span class="kbd-hint">Ctrl K</span>
+    </div>
   </header>
 
-  <nav class="tabs" id="catTabs">
-    <button class="tab active" data-cat="All">For You</button>
-    <button class="tab" data-cat="Games">Games</button>
-    <button class="tab" data-cat="Apps">Apps</button>
-    <button class="tab" data-cat="Music">Music</button>
-    <button class="tab" data-cat="Tools">Tools</button>
-    <button class="tab" data-cat="Productivity">Productivity</button>
-  </nav>
+  <!-- VIEW 1: MAIN APP STORE -->
+  <div id="storeView">
+    <div class="pills" id="catPills">
+      <button class="pill active" data-cat="All">All</button>
+      <button class="pill" data-cat="Music">Music</button>
+      <button class="pill" data-cat="Games">Games</button>
+      <button class="pill" data-cat="Apps">Apps</button>
+      <button class="pill" data-cat="Tools">Tools</button>
+      <button class="pill" data-cat="Productivity">Productivity</button>
+    </div>
 
-  <section id="heroSection"></section>
-  <div class="sec-title"><span>Top Charts • Popular Releases</span></div>
-  <main class="charts-grid" id="appsGrid">Loading store...</main>
+    <section id="heroSection"></section>
+    <h2 style="font-size:1.1rem; margin-bottom:12px;">Top Releases • Direct APKs</h2>
+    <main class="grid" id="appsGrid">Loading store...</main>
+  </div>
 
+  <!-- VIEW 2: INSTANT MINI GAMES & DAILY TOOLS (From Your Arena Design) -->
+  <div id="gamesView" class="hidden">
+    <h2 style="font-size:1.15rem; margin-bottom:14px;">Instant Play Games &amp; Mini Tools</h2>
+    <div class="widget-grid">
+      <!-- Game 1: Score Tapper -->
+      <div class="widget-box">
+        <h3>⚡ Speed Tap Game</h3>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Score: <strong id="tapScore">0</strong> • Best: <strong id="tapBest">0</strong></p>
+        <button class="btn-lg" id="tapBtn" style="background:var(--blue); margin-bottom:8px;">Tap Fast (+1)</button>
+        <button class="btn-sm" id="resetTapBtn">Nayi Game</button>
+      </div>
+
+      <!-- Tool 2: Budget & Parchi Tracker -->
+      <div class="widget-box">
+        <h3>💰 Budget ₹ &amp; Parchi</h3>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <select id="bCat" class="w-input" style="margin:0;">
+            <option value="Khana">Khana</option>
+            <option value="Safar">Safar</option>
+            <option value="Ghar">Ghar</option>
+            <option value="Shauk">Shauk</option>
+          </select>
+          <input id="bAmt" type="number" class="w-input" placeholder="₹ Amount" style="margin:0;">
+        </div>
+        <button class="btn-sm" id="addBudgetBtn" style="background:var(--green); color:#fff; width:100%; margin-bottom:8px;">Likho (+ Add)</button>
+        <div id="budgetList" style="font-size:0.84rem; color:var(--muted); max-height:110px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- Tool 3: Stopwatch Timer -->
+      <div class="widget-box">
+        <h3>⏱️ Stopwatch Timer</h3>
+        <div id="swDisplay" style="font-size:1.8rem; font-weight:800; margin:10px 0;">00:00.0</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm" id="swStartBtn" style="background:var(--blue); color:#fff;">Start / Stop</button>
+          <button class="btn-sm" id="swResetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: MERI APPS (User's Saved / Installed Apps) -->
+  <div id="myAppsView" class="hidden">
+    <h2 style="font-size:1.15rem; margin-bottom:12px;">Meri Apps (Saved &amp; Installed)</h2>
+    <div class="grid" id="myAppsGrid"></div>
+  </div>
+
+  <!-- APP DETAIL SHEET MODAL -->
   <div class="modal-bg" id="detailModal">
     <div class="sheet">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
         <div style="display:flex; gap:14px; align-items:center;">
-          <img id="dIcon" class="app-icon" style="width:68px; height:68px;" src="" alt="Icon">
+          <img id="dIcon" class="icon" style="width:66px; height:66px;" src="" alt="Icon">
           <div>
-            <span id="dSponsoredBadge" class="sponsored-tag" style="display:none;">Sponsored</span>
-            <h2 id="dName" style="font-size:1.35rem; font-weight:800;">App Name</h2>
-            <div id="dDev" style="color:var(--play-green); font-weight:600; font-size:0.88rem;">Developer</div>
-            <div id="dPkg" style="color:var(--text-muted); font-size:0.78rem;">com.app.id</div>
+            <span id="dSponsoredBadge" class="tag-sp" style="display:none;">Sponsored</span>
+            <h2 id="dName" style="font-size:1.3rem; font-weight:800;">App Name</h2>
+            <div id="dDev" style="color:var(--green); font-weight:600; font-size:0.86rem;">Developer</div>
+            <div id="dPkg" style="color:var(--muted); font-size:0.76rem;">com.app.id</div>
           </div>
         </div>
         <button id="closeModal" style="border:none; background:rgba(15,23,42,0.08); width:34px; height:34px; border-radius:50%; font-weight:700; cursor:pointer;">✕</button>
       </div>
 
       <div class="stats-bar">
-        <div>
-          <div class="stat-val" id="dRating">4.8 ★</div>
-          <div class="stat-lbl" id="dRevCount">0 reviews</div>
-        </div>
-        <div style="border-left:1px solid rgba(148,163,184,0.25); border-right:1px solid rgba(148,163,184,0.25);">
-          <div class="stat-val" id="dDownloads">0</div>
-          <div class="stat-lbl">Downloads</div>
-        </div>
-        <div>
-          <div class="stat-val" id="dSize">20 MB</div>
-          <div class="stat-lbl" id="dVer">v1.0.0</div>
-        </div>
+        <div><div style="font-weight:800;" id="dRating">5.0 ★</div><div style="font-size:0.74rem;color:var(--muted);" id="dRevCount">0 reviews</div></div>
+        <div style="border-left:1px solid rgba(148,163,184,0.25); border-right:1px solid rgba(148,163,184,0.25);"><div style="font-weight:800;" id="dDownloads">0+</div><div style="font-size:0.74rem;color:var(--muted);">Downloads</div></div>
+        <div><div style="font-weight:800;" id="dSize">20 MB</div><div style="font-size:0.74rem;color:var(--muted);" id="dVer">v1.0</div></div>
       </div>
 
-      <button id="dInstallBtn" class="btn-install-lg">Install APK</button>
+      <button id="dInstallBtn" class="btn-lg">Install APK</button>
       <div class="shots-row" id="dShots"></div>
 
-      <h3 style="font-size:1rem; margin-top:12px; margin-bottom:6px;">About this app</h3>
-      <p id="dDesc" style="font-size:0.9rem; color:var(--text-muted); line-height:1.55; white-space:pre-line;"></p>
+      <h3 style="font-size:0.98rem; margin-top:10px; margin-bottom:6px;">About this app</h3>
+      <p id="dDesc" style="font-size:0.88rem; color:var(--muted); line-height:1.55; white-space:pre-line;"></p>
 
-      <div class="review-box">
-        <h3 style="font-size:0.98rem;">Rate &amp; Review this app</h3>
-        <div class="stars-pick" id="starPicker">
+      <div class="rev-box">
+        <h3 style="font-size:0.95rem; margin-bottom:6px;">Rate &amp; Review</h3>
+        <div style="display:flex; gap:6px; margin-bottom:8px;" id="starPicker">
           <button type="button" class="star-btn" data-v="1">1 ★</button>
           <button type="button" class="star-btn" data-v="2">2 ★</button>
           <button type="button" class="star-btn" data-v="3">3 ★</button>
           <button type="button" class="star-btn" data-v="4">4 ★</button>
           <button type="button" class="star-btn selected" data-v="5">5 ★</button>
         </div>
-        <input id="revUser" class="rev-input" placeholder="Your Name (e.g. Rahul)">
-        <input id="revText" class="rev-input" placeholder="Write your experience with this app...">
-        <button id="submitRevBtn" class="btn-install-sm" style="background:var(--apple-blue); color:#fff;">Post Review</button>
-        <div id="reviewsList" style="margin-top:12px;"></div>
+        <input id="revUser" class="w-input" placeholder="Your Name">
+        <input id="revText" class="w-input" placeholder="Write a review...">
+        <button id="submitRevBtn" class="btn-sm" style="background:var(--blue); color:#fff;">Post Review</button>
+        <div id="reviewsList" style="margin-top:10px;"></div>
       </div>
     </div>
   </div>
@@ -228,88 +300,118 @@
 
     function esc(s = "") { return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function safeUrl(u = "") { return /^https:\/\//i.test(u.trim()) ? u.trim() : ""; }
-    function calcRating(a) {
-      if (!a.ratingCount) return "5.0 ★";
-      return (a.ratingSum / a.ratingCount).toFixed(1) + " ★";
+    function calcRating(a) { return a.ratingCount ? (a.ratingSum / a.ratingCount).toFixed(1) + " ★" : "5.0 ★"; }
+
+    // Ctrl + K Quick Search Shortcut
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    });
+
+    // Top Navigation View Switcher
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["storeView", "gamesView", "myAppsView"].forEach(id => document.getElementById(id).classList.add("hidden"));
+        document.getElementById(btn.dataset.view).classList.remove("hidden");
+        if (btn.dataset.view === "myAppsView") renderMyApps();
+      };
+    });
+
+    // Save installed app to "Meri Apps"
+    function saveToMyApps(appId) {
+      const saved = JSON.parse(localStorage.getItem("meri_apps") || "[]");
+      if (!saved.includes(appId)) {
+        saved.push(appId);
+        localStorage.setItem("meri_apps", JSON.stringify(saved));
+      }
     }
 
-    async function triggerInstall(appItem) {
-      const url = safeUrl(appItem.apkUrl);
+    async function triggerInstall(item) {
+      const url = safeUrl(item.apkUrl);
       if (!url) return;
+      saveToMyApps(item.id);
       window.open(url, "_blank", "noopener");
       try {
-        await db.collection("apps").doc(appItem.id).update({
-          downloads: firebase.firestore.FieldValue.increment(1)
-        });
-        appItem.downloads = (appItem.downloads || 0) + 1;
-        if (activeApp && activeApp.id === appItem.id) {
-          document.getElementById("dDownloads").textContent = appItem.downloads + "+";
-        }
+        await db.collection("apps").doc(item.id).update({ downloads: firebase.firestore.FieldValue.increment(1) });
+        item.downloads = (item.downloads || 0) + 1;
+        if (activeApp && activeApp.id === item.id) document.getElementById("dDownloads").textContent = item.downloads + "+";
         renderStore();
       } catch (e) {}
     }
 
     function renderHero(apps) {
-      const heroBox = document.getElementById("heroSection");
-      const featured = apps.find(a => a.isSponsored) || apps[0];
-      if (!featured) { heroBox.innerHTML = ""; return; }
+      const box = document.getElementById("heroSection");
+      const feat = apps.find(a => a.isSponsored) || apps[0];
+      if (!feat) { box.innerHTML = ""; return; }
+      const shots = (feat.screenshots || "").split(",").map(s => s.trim()).filter(Boolean);
+      const poster = safeUrl(feat.posterUrl) || safeUrl(shots[0]) || safeUrl(feat.iconUrl);
 
-      const shots = (featured.screenshots || "").split(",").map(s => s.trim()).filter(Boolean);
-      const poster = safeUrl(featured.posterUrl) || safeUrl(shots[0]) || safeUrl(featured.iconUrl);
-
-      heroBox.innerHTML = `
-        <div class="hero-card" id="heroClickable">
+      box.innerHTML = `
+        <div class="hero-card" id="heroCard">
           <div>
-            <span class="sponsored-tag">${featured.isSponsored ? "Sponsored • Featured App" : "Editor's Choice"}</span>
+            <span class="tag-sp">${feat.isSponsored ? "Sponsored • Featured" : "Editor's Choice"}</span>
             <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
-              <img class="app-icon" src="${esc(safeUrl(featured.iconUrl))}" alt="Icon">
+              <img class="icon" src="${esc(safeUrl(feat.iconUrl))}" alt="Icon">
               <div>
-                <h2 style="font-size:1.25rem; font-weight:800;">${esc(featured.name)}</h2>
-                <div style="font-size:0.82rem; color:var(--text-muted);">${esc(featured.developer || "Md Asif Ali")} • ${calcRating(featured)} • ${(featured.downloads || 0)}+ Downloads</div>
+                <h2 style="font-size:1.2rem; font-weight:800;">${esc(feat.name)}</h2>
+                <div style="font-size:0.8rem; color:var(--muted);">${esc(feat.developer || "Md Asif Ali")} • ${calcRating(feat)} • ${(feat.downloads || 0)}+ Downloads</div>
               </div>
             </div>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${esc(featured.description)}</p>
-            <button class="btn-install-lg" id="heroInstallBtn" style="max-width:220px; padding:10px;">Install • ${esc(featured.size)}</button>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${esc(feat.description)}</p>
+            <button class="btn-lg" id="heroInst" style="max-width:210px; padding:10px;">Install • ${esc(feat.size)}</button>
           </div>
-          <img class="hero-poster" src="${esc(poster)}" alt="Featured Poster">
+          <img class="hero-poster" src="${esc(poster)}" alt="Poster">
         </div>
       `;
-      document.getElementById("heroClickable").onclick = () => openAppDetail(featured);
-      document.getElementById("heroInstallBtn").onclick = e => { e.stopPropagation(); triggerInstall(featured); };
+      document.getElementById("heroCard").onclick = () => openDetail(feat);
+      document.getElementById("heroInst").onclick = e => { e.stopPropagation(); triggerInstall(feat); };
+    }
+
+    function createAppCard(item, rankNum) {
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `
+        ${rankNum ? `<div class="rank">${rankNum}</div>` : ""}
+        <img class="icon" src="${esc(safeUrl(item.iconUrl))}" alt="Icon">
+        <div class="info">
+          <div class="title">${esc(item.name)}</div>
+          <div class="sub">${esc(item.category)} • ${calcRating(item)} • ${(item.downloads || 0)}+</div>
+        </div>
+        <button class="btn-sm">Install</button>
+      `;
+      el.onclick = () => openDetail(item);
+      el.querySelector("button").onclick = e => { e.stopPropagation(); triggerInstall(item); };
+      return el;
     }
 
     function renderStore() {
-      const term = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = allApps.filter(a => {
-        const matchCat = currentCat === "All" || (a.category || "").toLowerCase() === currentCat.toLowerCase();
-        const matchQ = (a.name || "").toLowerCase().includes(term) || (a.description || "").toLowerCase().includes(term);
-        return matchCat && matchQ;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = allApps.filter(a => {
+        const cOk = currentCat === "All" || (a.category || "").toLowerCase() === currentCat.toLowerCase();
+        const qOk = (a.name || "").toLowerCase().includes(q) || (a.description || "").toLowerCase().includes(q);
+        return cOk && qOk;
       });
-
-      renderHero(filtered);
+      renderHero(list);
       const grid = document.getElementById("appsGrid");
-      if (!filtered.length) { grid.innerHTML = "<p style='color:var(--text-muted);'>No apps found.</p>"; return; }
-
+      if (!list.length) { grid.innerHTML = "<p style='color:var(--muted);'>Koi app nahi mila.</p>"; return; }
       grid.innerHTML = "";
-      filtered.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "chart-item";
-        row.innerHTML = `
-          <div class="rank-num">${idx + 1}</div>
-          <img class="app-icon" src="${esc(safeUrl(item.iconUrl))}" alt="Icon">
-          <div class="app-info">
-            <div class="app-name">${esc(item.name)}</div>
-            <div class="app-sub">${esc(item.category)} • ${calcRating(item)} • ${(item.downloads || 0)}+</div>
-          </div>
-          <button class="btn-install-sm">Install</button>
-        `;
-        row.onclick = () => openAppDetail(item);
-        row.querySelector("button").onclick = e => { e.stopPropagation(); triggerInstall(item); };
-        grid.appendChild(row);
-      });
+      list.forEach((item, i) => grid.appendChild(createAppCard(item, i + 1)));
     }
 
-    async function openAppDetail(item) {
+    function renderMyApps() {
+      const savedIds = JSON.parse(localStorage.getItem("meri_apps") || "[]");
+      const mine = allApps.filter(a => savedIds.includes(a.id));
+      const box = document.getElementById("myAppsGrid");
+      if (!mine.length) { box.innerHTML = "<p style='color:var(--muted);'>Aapne abhi tak koi app install nahi kiya hai.</p>"; return; }
+      box.innerHTML = "";
+      mine.forEach(item => box.appendChild(createAppCard(item, null)));
+    }
+
+    async function openDetail(item) {
       activeApp = item;
       document.getElementById("dIcon").src = safeUrl(item.iconUrl);
       document.getElementById("dSponsoredBadge").style.display = item.isSponsored ? "inline-block" : "none";
@@ -341,12 +443,11 @@
 
     async function loadReviews(appId) {
       const box = document.getElementById("reviewsList");
-      box.innerHTML = "<div style='font-size:0.82rem;color:#64748b;'>Loading reviews...</div>";
       const snap = await db.collection("apps").doc(appId).collection("reviews").orderBy("createdAt", "desc").limit(15).get();
-      if (snap.empty) { box.innerHTML = "<div style='font-size:0.82rem;color:#64748b;'>No reviews yet. Be the first to rate!</div>"; return; }
+      if (snap.empty) { box.innerHTML = "<div style='font-size:0.8rem;color:var(--muted);'>No reviews yet.</div>"; return; }
       box.innerHTML = snap.docs.map(d => {
         const r = d.data();
-        return `<div class="rev-item"><strong>${esc(r.user || "User")}</strong> • <span style="color:#f59e0b;">${"★".repeat(r.stars || 5)}</span><div style="color:#475569;margin-top:2px;">${esc(r.text)}</div></div>`;
+        return `<div style='padding:8px 0;border-bottom:1px solid rgba(148,163,184,0.2);font-size:0.85rem;'><strong>${esc(r.user)}</strong> • <span style='color:#f59e0b;'>${"★".repeat(r.stars || 5)}</span><div>${esc(r.text)}</div></div>`;
       }).join("");
     }
 
@@ -365,10 +466,7 @@
       if (!text) return;
       const appRef = db.collection("apps").doc(activeApp.id);
       await appRef.collection("reviews").add({ user, stars: chosenStars, text, createdAt: Date.now() });
-      await appRef.update({
-        ratingSum: firebase.firestore.FieldValue.increment(chosenStars),
-        ratingCount: firebase.firestore.FieldValue.increment(1)
-      });
+      await appRef.update({ ratingSum: firebase.firestore.FieldValue.increment(chosenStars), ratingCount: firebase.firestore.FieldValue.increment(1) });
       activeApp.ratingSum = (activeApp.ratingSum || 0) + chosenStars;
       activeApp.ratingCount = (activeApp.ratingCount || 0) + 1;
       document.getElementById("revText").value = "";
@@ -380,16 +478,49 @@
 
     document.getElementById("closeModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
     document.getElementById("detailModal").onclick = e => { if (e.target.id === "detailModal") e.target.classList.remove("open"); };
-    document.querySelectorAll(".tab").forEach(t => {
-      t.onclick = () => {
-        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-        t.classList.add("active");
-        currentCat = t.dataset.cat;
+    document.querySelectorAll(".pill").forEach(p => {
+      p.onclick = () => {
+        document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        currentCat = p.dataset.cat;
         renderStore();
       };
     });
     document.getElementById("searchInput").addEventListener("input", renderStore);
 
+    // Mini Games & Tools Logic
+    let score = 0, best = Number(localStorage.getItem("gz_best") || 0);
+    document.getElementById("tapBest").textContent = best;
+    document.getElementById("tapBtn").onclick = () => {
+      score++;
+      document.getElementById("tapScore").textContent = score;
+      if (score > best) { best = score; localStorage.setItem("gz_best", best); document.getElementById("tapBest").textContent = best; }
+    };
+    document.getElementById("resetTapBtn").onclick = () => { score = 0; document.getElementById("tapScore").textContent = 0; };
+
+    document.getElementById("addBudgetBtn").onclick = () => {
+      const cat = document.getElementById("bCat").value;
+      const amt = document.getElementById("bAmt").value;
+      if (!amt) return;
+      const item = document.createElement("div");
+      item.textContent = `${cat}: ₹${amt}`;
+      document.getElementById("budgetList").prepend(item);
+      document.getElementById("bAmt").value = "";
+    };
+
+    let swInt = null, swTime = 0;
+    document.getElementById("swStartBtn").onclick = () => {
+      if (swInt) { clearInterval(swInt); swInt = null; return; }
+      swInt = setInterval(() => {
+        swTime += 100;
+        const mins = String(Math.floor(swTime / 60000)).padStart(2, "0");
+        const secs = ((swTime % 60000) / 1000).toFixed(1).padStart(4, "0");
+        document.getElementById("swDisplay").textContent = `${mins}:${secs}`;
+      }, 100);
+    };
+    document.getElementById("swResetBtn").onclick = () => { clearInterval(swInt); swInt = null; swTime = 0; document.getElementById("swDisplay").textContent = "00:00.0"; };
+
+    // Load Live Apps from Firebase
     db.collection("apps").orderBy("createdAt", "desc").get().then(snap => {
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore();
