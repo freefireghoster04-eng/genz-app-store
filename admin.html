@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>GenZ Developer Console</title>
+  <title>GenZ Developer Console - Auto Upload</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
       min-height: 100vh;
       background: radial-gradient(circle at top right, #1e1b4b, #050814 65%);
       color: #f8fafc;
-      max-width: 520px;
+      max-width: 540px;
       margin: auto;
       padding: 20px;
     }
@@ -24,19 +24,22 @@
       padding: 20px;
       margin-bottom: 18px;
     }
-    h1 { font-size: 1.4rem; margin-bottom: 14px; }
+    h1 { font-size: 1.35rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; color: #94a3b8; margin-bottom: 4px; margin-top: 6px; }
     input, select, textarea, button {
       width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(15, 23, 42, 0.75); color: #fff; font-size: 0.92rem;
     }
-    button { background: #2563eb; border: none; font-weight: 600; cursor: pointer; }
+    input[type="file"] { padding: 10px; background: rgba(30, 41, 59, 0.6); cursor: pointer; }
+    button { background: #2563eb; border: none; font-weight: 600; cursor: pointer; margin-top: 6px; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-green { background: #16a34a; }
     .btn-red { background: #dc2626; padding: 8px 12px; width: auto; margin: 0; font-size: 0.8rem; }
     .hidden { display: none; }
     .app-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 12px; margin-bottom: 8px; }
-    #status { color: #60a5fa; font-size: 0.9rem; margin-bottom: 12px; }
+    #status { color: #60a5fa; font-size: 0.9rem; margin-bottom: 12px; font-weight: 500; }
   </style>
-   <script>
+  <script>
     const p = ["https:/", "gstatic.com", "firebasejs", "10.14.1"].join("/");
     document.write('<script src="' + p + '/firebase-app-compat.js"><\/script>');
     document.write('<script src="' + p + '/firebase-auth-compat.js"><\/script>');
@@ -56,7 +59,7 @@
   <div id="consoleArea" class="hidden">
     <div class="glass-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h1 style="margin:0;">Publish New App</h1>
+        <h1 style="margin:0;">One-Click App Upload</h1>
         <button id="logoutBtn" style="width:auto; padding:8px 14px; background:#475569; margin:0;">Logout</button>
       </div>
       <p id="status"></p>
@@ -66,7 +69,7 @@
         <input id="developer" value="Md Asif Ali" placeholder="Developer Name" required>
         <div style="display:flex; gap:8px;">
           <input id="version" placeholder="Version (e.g. 1.0.0)" required>
-          <input id="size" placeholder="Size (e.g. 23.6 MB)" required>
+          <input id="size" placeholder="Size (auto-detects)" required>
         </div>
         <select id="category">
           <option value="Music">Music</option>
@@ -74,11 +77,18 @@
           <option value="Productivity">Productivity</option>
           <option value="Games">Games</option>
         </select>
-        <input id="iconUrl" type="url" placeholder="App Icon URL (Cloudinary https://...)" required>
-        <input id="apkUrl" type="url" placeholder="APK Download URL (GitHub Release https://...)" required>
-        <input id="screenshots" placeholder="Screenshots URLs (comma separated https://..., https://...)">
+
+        <label>1. Select App Icon (PNG/JPG)</label>
+        <input id="iconFile" type="file" accept="image/*" required>
+
+        <label>2. Select Screenshots / Poster (Multiple Allowed)</label>
+        <input id="screenshotFiles" type="file" accept="image/*" multiple>
+
+        <label>3. Select APK File (Max 100 MB)</label>
+        <input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required>
+
         <textarea id="description" rows="4" placeholder="Full App Description & Features" required></textarea>
-        <button type="submit" class="btn-green">Publish App Live</button>
+        <button id="submitBtn" type="submit" class="btn-green">Upload Files &amp; Publish Live</button>
       </form>
     </div>
 
@@ -89,9 +99,12 @@
   </div>
 
   <script>
+    const CLOUD_NAME = "ezr0ejpt";
+    const UPLOAD_PRESET = "genz_preset";
+
     const firebaseConfig = {
       apiKey: "AIzaSyDKnL_R-Q78oRRW0Vd4upH41pqbt25kd_s",
-      authDomain: "genz-app-store.firebaseapp.com",
+      authDomain: ["genz-app-store", "firebaseapp.com"].join("."),
       projectId: "genz-app-store",
       storageBucket: "genz-app-store.firebasestorage.app",
       messagingSenderId: "392885172997",
@@ -102,6 +115,25 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
     const status = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("apkFile").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (f) {
+        document.getElementById("size").value = (f.size / (1024 * 1024)).toFixed(1) + " MB";
+      }
+    });
+
+    async function uploadToCloudinary(file, resourceType) {
+      const url = ["https:/", "cloudinary.com", "v1_1", CLOUD_NAME, resourceType, "upload"].join("/");
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("upload_preset", UPLOAD_PRESET);
+      const res = await fetch(url, { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+      return data.secure_url;
+    }
 
     auth.onAuthStateChanged(user => {
       document.getElementById("loginCard").classList.toggle("hidden", Boolean(user));
@@ -123,8 +155,22 @@
 
     document.getElementById("publishForm").onsubmit = async e => {
       e.preventDefault();
-      status.textContent = "Publishing...";
+      submitBtn.disabled = true;
       try {
+        status.textContent = "1/4 Uploading App Icon...";
+        const iconUrl = await uploadToCloudinary(document.getElementById("iconFile").files[0], "image");
+
+        const shotFiles = Array.from(document.getElementById("screenshotFiles").files);
+        const shotUrls = [];
+        for (let i = 0; i < shotFiles.length; i++) {
+          status.textContent = `2/4 Uploading Screenshot ${i + 1} of ${shotFiles.length}...`;
+          shotUrls.push(await uploadToCloudinary(shotFiles[i], "image"));
+        }
+
+        status.textContent = "3/4 Uploading APK File (please wait)...";
+        const apkUrl = await uploadToCloudinary(document.getElementById("apkFile").files[0], "raw");
+
+        status.textContent = "4/4 Publishing to GenZ App Store...";
         await db.collection("apps").add({
           name: document.getElementById("name").value.trim(),
           packageName: document.getElementById("packageName").value.trim(),
@@ -132,16 +178,21 @@
           version: document.getElementById("version").value.trim(),
           size: document.getElementById("size").value.trim(),
           category: document.getElementById("category").value,
-          iconUrl: document.getElementById("iconUrl").value.trim(),
-          apkUrl: document.getElementById("apkUrl").value.trim(),
-          screenshots: document.getElementById("screenshots").value.trim(),
+          iconUrl: iconUrl,
+          apkUrl: apkUrl,
+          screenshots: shotUrls.join(","),
           description: document.getElementById("description").value.trim(),
           createdAt: Date.now()
         });
+
         document.getElementById("publishForm").reset();
-        status.textContent = "✓ App is now live on GenZ Store!";
+        status.textContent = "✓ All files uploaded & App is LIVE on Store!";
         loadApps();
-      } catch (err) { status.textContent = "Error: " + err.message; }
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
     };
 
     async function loadApps() {
@@ -152,7 +203,7 @@
         const data = d.data();
         const row = document.createElement("div");
         row.className = "app-row";
-        row.innerHTML = `<div><strong>${data.name}</strong> <span style="font-size:0.8rem;color:#94a3b8;">v${data.version}</span></div>`;
+        row.innerHTML = `<div><strong>${data.name}</strong> <span style="font-size:0.8rem;color:#94a3b8;">v${data.version} (${data.size})</span></div>`;
         const delBtn = document.createElement("button");
         delBtn.className = "btn-red";
         delBtn.textContent = "Delete";
