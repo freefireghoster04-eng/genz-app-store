@@ -125,7 +125,7 @@
     });
 
     async function uploadToCloudinary(file, resourceType) {
-      const url = ["https:/", "cloudinary.com", "v1_1", CLOUD_NAME, resourceType, "upload"].join("/");
+      const url = ["https:/", "api." + "cloudinary.com", "v1_1", CLOUD_NAME, resourceType, "upload"].join("/");
       const fd = new FormData();
       fd.append("file", file);
       fd.append("upload_preset", UPLOAD_PRESET);
