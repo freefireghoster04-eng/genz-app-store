@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="hi-Latn" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GenZ Store - Apps, Games &amp; Web Apps</title>
-<meta name="description" content="Aapka personal app store: apni web apps, APK aur HTML apps ek jagah rakho, install karo aur chalao.">
+<meta name="description" content="GenZ App Store: apni web apps, APK aur HTML apps ek jagah rakho, install karo aur chalao.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff;--low:#edf2f0;--g:255 255 255;--ga:.67;--gb:22px;
+  --bg:#fff;--low:#edf2f0;--g:255 255 255;--ga:.48;--gb:14px;
   --ink:#101a15;--mute:#414d46;--acc:#005f40;--acc-ink:#fff;--soft:rgb(0 110 74/.14);--soft-ink:#004a32;--err:#a81f17;
   --tone:rgb(18 52 38/.07);--tone2:rgb(18 52 38/.13);--line:rgb(18 52 38/.14);--edge:#6d7b74;
   --field:rgb(255 255 255/.72);--lens:rgb(255 255 255/.86);--rim:rgb(255 255 255/.6);--shine:rgb(255 255 255/.95);--fall:rgb(16 40 29/.2);
-  --pad:clamp(12px,3.4vw,40px);color-scheme:light;
+  --pad:clamp(12px,3.2vw,36px);color-scheme:light;
 }
 :root[data-theme=dark]{
   --bg:#0a0e0c;--low:#141a17;--g:26 33 29;
@@ -29,159 +29,178 @@
   box-shadow:inset 0 0 0 1px var(--rim),inset 0 1.5px 1px var(--shine),inset 0 -12px 20px -16px var(--shine),0 0 0 .5px var(--line),0 16px 36px -14px var(--fall);
 }
 #wall{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(168deg,var(--bg) 8%,var(--low) 58%,var(--bg)) center/cover}
-#wall i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*1vmin + 90px);aspect-ratio:1;font-style:normal;opacity:.42;transform:translate(-50%,-50%) rotate(var(--r));animation:wall .8s cubic-bezier(.2,.7,.2,1) backwards}
-#wall .face{position:absolute;inset:0;width:auto;height:auto;font-size:calc(var(--w)*.5vmin + 44px)}
+#wall i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*1vmin + 80px);aspect-ratio:1;font-style:normal;opacity:.45;transform:translate(-50%,-50%) rotate(var(--r));animation:wall .8s cubic-bezier(.2,.7,.2,1) backwards}
+#wall .face{position:absolute;inset:0;width:auto;height:auto}
 [data-theme=dark] #wall i{opacity:.34}
 @keyframes wall{from{opacity:0;transform:translate(-50%,-44%) rotate(calc(var(--r) - 7deg)) scale(.9)}}
+
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Latin","Anek Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-body:has(#dock:not([hidden])){padding-bottom:calc(172px + env(safe-area-inset-bottom))}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Latin","Anek Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body:has(#dock:not([hidden])){padding-bottom:calc(168px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{list-style:none;padding:0}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-img,svg{display:block}
-.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
-.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
 [hidden]{display:none!important}
 
 /* Header */
-.top{position:sticky;top:0;z-index:20;padding-top:12px;pointer-events:none}
-.top-in{display:flex;align-items:center;gap:10px;height:62px;padding:0 9px 0 16px;border-radius:99px;pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;flex:none;font-weight:700;font-size:21px;font-stretch:90%;white-space:nowrap}
-.mark{width:34px;height:34px;color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;padding-top:10px;pointer-events:none}
+.top-in{display:flex;align-items:center;gap:8px;height:58px;padding:0 8px 0 14px;border-radius:99px;pointer-events:auto}
+.brand{display:flex;align-items:center;gap:8px;flex:none;font-weight:700;font-size:19px;white-space:nowrap}
+.mark{width:30px;height:30px;color:var(--acc);flex:none}
 .nav-top{display:none}
-.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 7px 0 14px;border:0;border-radius:99px;background:var(--tone);color:var(--mute);text-align:left;font-size:16px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:99px;background:var(--tone);color:var(--mute);text-align:left;font-size:15px}
 .search:hover{background:var(--tone2)}
 .search span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.search kbd{display:none;font:inherit;font-size:13px;line-height:1;padding:8px 11px;border-radius:99px;background:var(--lens)}
+.search kbd{display:none;font:inherit;font-size:12px;line-height:1;padding:6px 10px;border-radius:99px;background:var(--lens)}
 .add-top{display:none!important}
-.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--soft-ink);font-weight:700;font-size:18px;border:0}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--soft-ink);font-weight:700;font-size:16px;border:0}
 
 /* Bottom Mobile Nav */
-.nav-bot{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:99px}
-.nav-bot button{position:relative;display:grid;justify-items:center;gap:3px;padding:8px 0 7px;font-size:13px;line-height:1.2;color:var(--mute);border:0;background:none;border-radius:99px}
-.nav-bot button[aria-current]{color:var(--acc);font-weight:600}
-.lens{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/4);border-radius:99px;background:var(--lens);box-shadow:inset 0 1px 0 var(--shine),0 0 0 .5px var(--line),0 5px 14px -6px var(--fall);transform:translateX(calc(var(--i,0)*100%));transition:transform .4s cubic-bezier(.3,1.2,.4,1)}
+.nav-bot{position:fixed;z-index:20;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:99px}
+.nav-bot button{position:relative;display:grid;justify-items:center;padding:9px 2px;font-size:13px;line-height:1.2;color:var(--mute);border:0;background:none;border-radius:99px;white-space:nowrap}
+.nav-bot button[aria-current]{color:var(--acc);font-weight:700}
+.lens{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/4);border-radius:99px;background:var(--lens);box-shadow:inset 0 1px 0 var(--shine),0 0 0 .5px var(--line),0 5px 14px -6px var(--fall);transform:translateX(calc(var(--i,0)*100%));transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:99px;font-weight:600;font-size:15px;line-height:1;white-space:nowrap;background:var(--tone);color:var(--ink);transition:filter .15s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border:0;border-radius:99px;font-weight:600;font-size:14.5px;line-height:1;white-space:nowrap;background:var(--tone);color:var(--ink);transition:filter .15s,transform .15s}
 .btn:hover{filter:brightness(.94)}
-[data-theme=dark] .btn:hover{filter:brightness(1.12)}
 .btn:active{transform:scale(.97)}
 .btn-fill{background:var(--acc);color:var(--acc-ink);box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 8px 18px -10px var(--acc)}
 .btn-soft{background:var(--soft);color:var(--soft-ink)}
-.btn-sm{min-height:38px;padding:0 15px;font-size:14px}
-.icon-btn{width:40px;height:40px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--mute);flex:none}
-.icon-btn:hover{background:var(--tone);color:var(--ink)}
+.btn-sm{min-height:36px;padding:0 13px;font-size:13.5px}
+.icon-btn{width:36px;height:36px;border:0;border-radius:50%;background:var(--tone);display:grid;place-items:center;color:var(--ink);flex:none;font-size:15px}
+.icon-btn:hover{background:var(--tone2)}
 
 /* App Icon */
-.ico{position:relative;display:block;flex:none;width:var(--s,60px);height:var(--s,60px)}
-.face{position:relative;width:100%;height:100%;border-radius:22.5%;overflow:hidden;display:grid;place-items:center;font-weight:750;font-size:calc(var(--s,60px)*.48);line-height:1}
+.ico{position:relative;display:block;flex:none;width:var(--s,54px);height:var(--s,54px)}
+.face{position:relative;width:100%;height:100%;border-radius:22.5%;overflow:hidden;display:grid;place-items:center}
 .face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgb(255 255 255/.26),transparent 46%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 1px rgb(255 255 255/.55),inset 0 0 0 .5px rgb(0 0 0/.12)}
 .face img{width:100%;height:100%;object-fit:cover}
 
 /* Chips & Sections */
-.chips{width:fit-content;max-width:100%;margin-top:14px;padding:5px;border-radius:99px}
-.chips div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-radius:99px}
-.chips button{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:0;background:none;border-radius:99px;font-weight:500;font-size:15px}
-.chips button:hover{background:var(--tone)}
-.chips button[aria-current]{background:var(--lens);font-weight:600;box-shadow:inset 0 1px 0 var(--shine),0 0 0 .5px var(--line)}
+.chips{max-width:100%;margin-top:12px;padding:4px;border-radius:99px}
+.chips div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-radius:99px}
+.chips div::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:0;background:none;border-radius:99px;font-weight:500;font-size:14px}
+.chips button[aria-current]{background:var(--lens);font-weight:700;box-shadow:inset 0 1px 0 var(--shine),0 0 0 .5px var(--line)}
 
-.sheet{margin-top:18px;border-radius:28px;padding:clamp(18px,2.4vw,28px)}
-.head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px}
-.head h1,.head h2{font-size:24px;line-height:1.2;font-weight:700;font-stretch:92%}
+.sheet{margin-top:16px;border-radius:26px;padding:clamp(14px,2.4vw,26px);overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.head h1,.head h2{font-size:clamp(20px,3vw,24px);line-height:1.2;font-weight:700}
 
-/* Featured / Sponsored Banner */
-.feat{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:16px calc(var(--pad)*-1) 0;padding:4px var(--pad) 16px}
-.banner{flex:0 0 min(90%,540px);scroll-snap-align:start;height:clamp(230px,28vw,290px);display:grid;grid-template-columns:1fr auto;overflow:hidden;border-radius:28px;background:linear-gradient(150deg,rgb(255 255 255/.18),transparent 44%),var(--c,#005f40);color:var(--ci,#fff);box-shadow:inset 0 0 0 1px rgb(255 255 255/.26),inset 0 1.5px 1px rgb(255 255 255/.6),0 18px 30px -20px var(--c,#005f40);cursor:pointer}
-.b-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:clamp(18px,2.4vw,28px)}
-.b-txt h2{font-size:clamp(25px,3vw,38px);line-height:1.05;font-weight:750}
-.b-txt p{margin-top:8px;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;opacity:.92}
-.b-txt .btn{margin-top:auto;background:var(--ci,#fff);color:var(--c,#005f40)}
-.b-art{margin:24px clamp(16px,2.4vw,32px) 0 0}
-.b-art .shot{height:240px;max-width:min(200px,36vw);border-radius:16px;object-fit:cover;outline:4px solid rgb(255 255 255/.36);box-shadow:0 14px 34px rgb(0 0 0/.28)}
+/* Mobile-First Featured Banner (Zero Overflow!) */
+.feat{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:14px;padding-bottom:6px}
+.feat::-webkit-scrollbar{display:none}
+.banner{
+  flex:0 0 100%;max-width:100%;scroll-snap-align:start;
+  display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:24px;
+  background:linear-gradient(150deg,rgb(255 255 255/.18),transparent 44%),var(--c,#005f40);
+  color:var(--ci,#fff);box-shadow:inset 0 0 0 1px rgb(255 255 255/.26),0 14px 28px -18px var(--c,#005f40);
+  cursor:pointer;
+}
+@media(min-width:680px){
+  .banner{flex:0 0 min(88%,540px);grid-template-columns:1.25fr 1fr;min-height:240px}
+}
+.b-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:18px 20px}
+.b-txt h2{font-size:clamp(22px,3vw,34px);line-height:1.1;font-weight:750;word-break:break-word}
+.b-txt p{margin-top:6px;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.92}
+.b-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.b-txt .btn-w{background:#fff;color:#005f40}
+.b-txt .btn-g{background:rgba(255,255,255,.22);color:#fff}
+.b-art{padding:0 18px 18px}
+@media(min-width:680px){.b-art{padding:20px 20px 20px 0;display:flex;align-items:center}}
+.b-art .shot{width:100%;height:150px;border-radius:16px;object-fit:cover;outline:3px solid rgb(255 255 255/.35)}
+@media(min-width:680px){.b-art .shot{height:200px}}
 
-/* Rows */
-.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2px 36px}
-.row{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0;min-width:0}
-.row:not(:last-child)::after{content:"";position:absolute;left:74px;right:0;bottom:-1px;height:1px;background:var(--line)}
-.row-main{display:flex;align-items:center;gap:14px;flex:1;min-width:0;cursor:pointer}
-.row-main:hover b{text-decoration:underline;text-underline-offset:3px}
-.row-txt{min-width:0;line-height:1.35}
+/* Mobile-Safe App Rows (Buttons never overflow!) */
+.rows{display:grid;grid-template-columns:1fr;gap:4px}
+@media(min-width:740px){.rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}}
+.row{position:relative;display:flex;align-items:center;gap:10px;padding:10px 0;min-width:0;width:100%}
+.row:not(:last-child)::after{content:"";position:absolute;left:66px;right:0;bottom:0;height:1px;background:var(--line)}
+.row-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer}
+.row-txt{flex:1;min-width:0;line-height:1.3}
 .row-txt b,.row-txt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row-txt b{font-weight:600;font-size:17px}
-.row-txt span{color:var(--mute);font-size:14px}
-.rank{width:24px;flex:none;font-weight:700;font-size:19px;text-align:center;color:var(--mute)}
+.row-txt b{font-weight:600;font-size:15.5px}
+.row-txt span{color:var(--mute);font-size:13px}
+.rank{width:20px;flex:none;font-weight:700;font-size:16px;text-align:center;color:var(--mute)}
+.row-acts{display:flex;align-items:center;gap:6px;flex:none}
 
 /* Live Widgets (Games & Tools) */
-.wids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:14px;margin-top:18px}
-.wid{position:relative;min-height:184px;border-radius:26px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.w-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
-.w-b b{font-size:28px;line-height:1.05;font-weight:750;display:block}
-.w-b small{color:var(--mute);font-size:14px}
-.w-in{width:100%;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--field);margin-bottom:6px;font-size:14px}
+.wids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.wid{border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.w-h{font-weight:700;font-size:15px;margin-bottom:6px}
+.w-b b{font-size:26px;line-height:1.1;font-weight:750;display:block}
+.w-b small{color:var(--mute);font-size:13.5px}
+.w-in{width:100%;min-width:0;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--field);margin-bottom:6px;font-size:14px}
 
 /* Meri Apps Home Screen Board */
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:24px 10px;padding:10px 0 18px}
-.board li{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;cursor:pointer}
-.board .ico{--s:clamp(64px,15vw,82px)}
-.board span{max-width:100%;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:20px 8px;padding:8px 0 14px}
+.board li{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;cursor:pointer;min-width:0}
+.board .ico{--s:64px}
+.board span{max-width:100%;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jig .ico{animation:jig .14s ease-in-out infinite alternate}
 @keyframes jig{from{rotate:-1.7deg}to{rotate:1.7deg}}
-.t-del{position:absolute;z-index:2;left:8px;top:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center}
+.t-del{position:absolute;z-index:2;left:4px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:12px}
 
 /* Detail View */
-.d-id{display:flex;align-items:center;gap:clamp(16px,3vw,28px)}
-.d-id .ico{--s:clamp(84px,13vw,136px)}
-.d-id h1{font-size:clamp(28px,4.5vw,48px);line-height:1.04;font-weight:750}
-.d-id p{color:var(--acc);font-weight:600;margin-top:4px}
-.stats{display:flex;overflow-x:auto;scrollbar-width:none;margin:20px 0 18px}
-.stats div{flex:none;padding:0 clamp(16px,2.4vw,26px);text-align:center;border-left:1px solid var(--line);display:flex;flex-direction:column-reverse}
-.stats div:first-child{padding-left:0;border:0}
-.stats dd{font-weight:700;font-size:17px}
-.stats dt{color:var(--mute);font-size:13.5px}
-.shots{display:flex;gap:14px;overflow-x:auto;margin:16px 0;padding-bottom:8px;scrollbar-width:none}
-.shot{height:320px;border-radius:16px;outline:4px solid rgb(var(--g)/.6);box-shadow:0 12px 24px -10px var(--fall)}
-.stars{display:flex;gap:4px;margin:8px 0}
-.stars button{width:40px;height:40px;border:0;background:var(--tone);border-radius:10px;color:var(--mute);font-weight:700}
+.d-id{display:flex;align-items:center;gap:14px;min-width:0}
+.d-id .ico{--s:clamp(72px,15vw,120px)}
+.d-id>div{min-width:0;flex:1}
+.d-id h1{font-size:clamp(24px,5vw,42px);line-height:1.08;font-weight:750;word-break:break-word}
+.d-id p{color:var(--acc);font-weight:600;margin-top:3px;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.stats div{display:flex;flex-direction:column-reverse;padding:0 6px}
+.stats div:nth-child(2){border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.stats dd{font-weight:700;font-size:16px}
+.stats dt{color:var(--mute);font-size:12.5px}
+.shots{display:flex;gap:12px;overflow-x:auto;margin:14px 0;padding-bottom:8px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{height:260px;flex:none;border-radius:16px;outline:3px solid rgb(var(--g)/.6);box-shadow:0 10px 20px -8px var(--fall)}
+.stars{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}
+.stars button{width:40px;height:38px;border:0;background:var(--tone);border-radius:10px;color:var(--mute);font-weight:700}
 .stars button.on{background:var(--acc);color:var(--acc-ink)}
 
 /* Floating Glass Windows & Mac Dock */
 #desk{position:fixed;inset:0;z-index:40;pointer-events:none}
-.win{position:absolute;display:flex;flex-direction:column;padding:0 7px 7px;border-radius:28px;pointer-events:auto;animation:pop .25s cubic-bezier(.2,.9,.3,1)}
+.win{position:absolute;display:flex;flex-direction:column;padding:0 7px 7px;border-radius:26px;pointer-events:auto;animation:pop .25s ease}
 .win.min{opacity:0;visibility:hidden;transform:translateY(110px) scale(.66)}
 @keyframes pop{from{transform:translateY(24px) scale(.95);opacity:0}}
-.win-bar{display:flex;flex:none;align-items:center;height:50px;padding-left:10px;border-radius:24px;cursor:grab}
-.win-bar b{flex:1;min-width:0;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.win-body{position:relative;flex:1;min-height:0;border-radius:21px;overflow:hidden;background:#fff}
-.win-body iframe{display:block;width:100%;height:100%;border:0}
-.win.max{left:12px!important;top:12px!important;width:calc(100vw - 24px)!important;height:calc(100dvh - 112px)!important}
-#dock{position:fixed;z-index:60;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px;height:64px;padding:0 12px 9px;border-radius:22px}
-#dock button{position:relative;border:0;padding:0;background:none;border-radius:22.5%}
-#dock .ico{--s:46px}
+.win-bar{display:flex;flex:none;align-items:center;gap:6px;height:48px;padding:0 8px;border-radius:22px}
+.win-bar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:15px}
+.win-body{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#fff}
+#dock{position:fixed;z-index:60;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px;height:60px;padding:0 12px 8px;border-radius:20px}
+#dock button{border:0;padding:0;background:none;border-radius:22.5%}
+#dock .ico{--s:44px}
 
-/* Ctrl+K Spotlight Search Modal */
-#spot{margin:clamp(16px,12dvh,130px) auto auto;padding:0;border:0;width:min(620px,calc(100vw - 24px));max-height:74dvh;border-radius:28px;overflow:hidden;color:var(--ink);--ga:.85}
-#spot[open]{display:flex;flex-direction:column;animation:pop .2s ease}
-#spot::backdrop{background:rgb(255 255 255/.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.sp-in{display:flex;align-items:center;gap:12px;padding:0 12px 0 20px;border-bottom:1px solid var(--line)}
-.sp-in input{flex:1;height:62px;border:0;background:none;outline:none;font-size:20px}
+/* Search & Settings Dialogs */
+#spot,#setDlg{margin:auto;padding:0;border:0;width:min(540px,calc(100vw - 24px));max-height:78dvh;border-radius:26px;overflow:hidden;color:var(--ink);--ga:.88}
+#spot[open]{display:flex;flex-direction:column}
+#spot::backdrop,#setDlg::backdrop{background:rgb(0 0 0/.25);backdrop-filter:blur(10px)}
+.sp-in{display:flex;align-items:center;gap:10px;padding:0 12px 0 18px;border-bottom:1px solid var(--line)}
+.sp-in input{flex:1;min-width:0;height:56px;border:0;background:none;outline:none;font-size:17px}
 #spL{overflow:auto;padding:8px}
-#spL li{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:18px;cursor:pointer}
+#spL li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;cursor:pointer}
 #spL li:hover{background:var(--soft)}
 
-/* Settings Modal */
-#setDlg{margin:auto;padding:24px;border:0;border-radius:28px;width:min(440px,calc(100vw - 24px));color:var(--ink);--ga:.88}
-#setDlg::backdrop{background:rgb(0 0 0/.25);backdrop-filter:blur(8px)}
+/* Toast Notification */
+#toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+#toast.on{opacity:1}
 
+@media(max-width:420px){
+  .brand span{display:none}
+  .btn-sm{padding:0 11px;font-size:13px}
+}
 @media(min-width:960px){
   .nav-bot{display:none}
   .nav-top{display:flex;gap:4px;margin-left:10px}
-  .nav-top button{display:flex;align-items:center;height:44px;padding:0 16px;border:0;background:none;border-radius:99px;font-weight:500;color:var(--mute)}
+  .nav-top button{display:flex;align-items:center;height:42px;padding:0 16px;border:0;background:none;border-radius:99px;font-weight:500;color:var(--mute)}
   .nav-top button[aria-current]{background:var(--lens);color:var(--ink);font-weight:600;box-shadow:inset 0 1px 0 var(--shine),0 0 0 .5px var(--line)}
-  .search{max-width:380px;margin-left:auto}
+  .search{max-width:360px;margin-left:auto}
   .search kbd{display:block}
   .add-top{display:inline-flex!important}
   #dock{bottom:14px}
@@ -197,7 +216,6 @@ img,svg{display:block}
 
 <div id="wall" aria-hidden="true"></div>
 
-<!-- Top Frosted Glass Header -->
 <header class="top">
   <div class="wrap">
     <div class="top-in gl">
@@ -218,12 +236,12 @@ img,svg{display:block}
       </button>
 
       <a class="btn btn-soft btn-sm add-top" href="/admin.html">+ App add karo</a>
-      <button class="avatar" id="openSetBtn" title="Frosted Glass & Theme Settings">M</button>
+      <button class="avatar" id="openSetBtn" title="Glass Settings">M</button>
     </div>
   </div>
 </header>
 
-<main class="wrap" id="mainArea">
+<main class="wrap">
   <!-- TAB 1: STORE -->
   <section id="tab-store">
     <div class="chips gl">
@@ -242,52 +260,48 @@ img,svg{display:block}
     <div class="sheet gl">
       <div class="head">
         <h2>Top Apps &amp; Releases</h2>
-        <span style="font-size:14px;color:var(--mute);" id="appCountLbl">Loading...</span>
+        <span style="font-size:13.5px;color:var(--mute);" id="appCountLbl">Loading...</span>
       </div>
       <div class="rows" id="storeRows"></div>
     </div>
   </section>
 
-  <!-- TAB 2: GAMES & LIVE WIDGETS -->
+  <!-- TAB 2: GAMES & TOOLS -->
   <section id="tab-games" hidden>
     <div class="sheet gl">
       <div class="head"><h2>Khelo aur Rozmarra Tools</h2></div>
       <div class="wids">
-        <!-- Speed Tap Game -->
         <div class="wid gl">
           <div class="w-h">⚡ Speed Tap</div>
           <div class="w-b"><b id="gScore">0</b><small>Best: <span id="gBest">0</span></small></div>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button class="btn btn-fill btn-sm" id="gTapBtn">+1 Tap</button>
-            <button class="btn btn-sm" id="gResetBtn">Nayi game</button>
+            <button class="btn btn-sm" id="gResetBtn">Reset</button>
           </div>
         </div>
 
-        <!-- Budget ₹ Tracker -->
         <div class="wid gl">
           <div class="w-h">₹ Budget</div>
-          <div class="w-b"><b id="bTotal">₹0</b><small id="bLast">Khana • Safar • Ghar • Shauk</small></div>
+          <div class="w-b"><b id="bTotal">₹0</b><small id="bLast">Khana • Safar • Ghar</small></div>
           <div style="display:flex;gap:6px;margin-top:8px;">
             <select id="bCat" class="w-in" style="margin:0;"><option>Khana</option><option>Safar</option><option>Ghar</option><option>Shauk</option></select>
-            <input id="bVal" type="number" class="w-in" placeholder="₹" style="margin:0;width:85px;">
-            <button class="btn btn-fill btn-sm" id="bAddBtn">Likho</button>
+            <input id="bVal" type="number" class="w-in" placeholder="₹" style="margin:0;width:76px;">
+            <button class="btn btn-fill btn-sm" id="bAddBtn">Add</button>
           </div>
         </div>
 
-        <!-- Parchi Game -->
         <div class="wid gl">
           <div class="w-h">🎲 Parchi</div>
           <div class="w-b"><b id="pRes">Khelo</b><small id="pScore">Aap: 0 • Phone: 0</small></div>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button class="btn btn-fill btn-sm" id="pPlayBtn">Nayi parchi</button>
-            <button class="btn btn-sm" id="pResetBtn">Phir se khelo</button>
+            <button class="btn btn-sm" id="pResetBtn">Reset</button>
           </div>
         </div>
 
-        <!-- Stopwatch Timer -->
         <div class="wid gl">
-          <div class="w-h">⏱️ Stopwatch Timer</div>
-          <div class="w-b"><b id="swTime">00:00.0</b><small>Lap &amp; Focus Timer</small></div>
+          <div class="w-h">⏱️ Stopwatch</div>
+          <div class="w-b"><b id="swTime">00:00.0</b><small>Focus Timer</small></div>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button class="btn btn-fill btn-sm" id="swToggle">Start / Stop</button>
             <button class="btn btn-sm" id="swZero">Reset</button>
@@ -297,7 +311,7 @@ img,svg{display:block}
     </div>
   </section>
 
-  <!-- TAB 3: MERI APPS (Phone Home Screen Style) -->
+  <!-- TAB 3: MERI APPS -->
   <section id="tab-myapps" hidden>
     <div class="sheet gl">
       <div class="head">
@@ -310,14 +324,14 @@ img,svg{display:block}
 
   <!-- APP DETAIL VIEW -->
   <section id="tab-detail" hidden>
-    <button class="btn btn-sm gl" style="margin-top:16px;" onclick="switchTab('store')">← Wapas Store</button>
+    <button class="btn btn-sm gl" style="margin-top:14px;" onclick="switchTab('store')">← Wapas Store</button>
     <div class="sheet gl">
       <div class="d-id">
         <div class="ico"><div class="face"><img id="dIcon" src="" alt="Icon"></div></div>
         <div>
           <h1 id="dName">App Name</h1>
           <p id="dDev">Md Asif Ali</p>
-          <p style="color:var(--mute);font-weight:400;" id="dPkg">com.genz.app</p>
+          <p style="color:var(--mute);font-weight:400;font-size:13px;" id="dPkg">com.genz.app</p>
         </div>
       </div>
 
@@ -327,17 +341,18 @@ img,svg{display:block}
         <div><dd id="dSize">20 MB</dd><dt id="dVer">v1.0</dt></div>
       </dl>
 
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button class="btn btn-fill" id="dInstallBtn">Install APK</button>
-        <button class="btn btn-soft" id="dWindowBtn">🪟 Glass Window mein kholo</button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-fill" style="flex:1;min-width:160px;" id="dInstallBtn">Install APK</button>
+        <button class="btn btn-soft" id="dShareBtn">🔗 Share Link</button>
+        <button class="btn" id="dWindowBtn">🪟 Window</button>
       </div>
 
       <div class="shots" id="dShots"></div>
 
-      <h3 style="margin:14px 0 6px;">About this app</h3>
-      <p id="dDesc" style="white-space:pre-line;color:var(--mute);"></p>
+      <h3 style="margin:12px 0 6px;">About this app</h3>
+      <p id="dDesc" style="white-space:pre-line;color:var(--mute);font-size:15px;"></p>
 
-      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);">
+      <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);">
         <h3>Rate &amp; Review</h3>
         <div class="stars" id="dStars">
           <button data-v="1">1★</button><button data-v="2">2★</button><button data-v="3">3★</button><button data-v="4">4★</button><button data-v="5" class="on">5★</button>
@@ -351,20 +366,20 @@ img,svg{display:block}
   </section>
 </main>
 
-<!-- Bottom Mobile Navigation -->
+<!-- Bottom Mobile Nav -->
 <nav class="nav-bot gl">
   <div class="lens" id="navLens"></div>
-  <button data-tab="store" data-idx="0" aria-current="page"><span>Store</span></button>
-  <button data-tab="games" data-idx="1"><span>Games</span></button>
-  <button data-tab="myapps" data-idx="2"><span>Meri apps</span></button>
-  <button onclick="location.href='/admin.html'" data-idx="3"><span>Add karo</span></button>
+  <button data-tab="store" data-idx="0" aria-current="page">Store</button>
+  <button data-tab="games" data-idx="1">Games</button>
+  <button data-tab="myapps" data-idx="2">Meri apps</button>
+  <button onclick="location.href='/admin.html'" data-idx="3">Add karo</button>
 </nav>
 
-<!-- Floating Desktop Windows & Mac Dock -->
 <div id="desk"></div>
 <div id="dock" class="gl" hidden></div>
+<div id="toast" class="gl"></div>
 
-<!-- Ctrl + K Spotlight Search Dialog -->
+<!-- Ctrl+K Search -->
 <dialog id="spot" class="gl">
   <div class="sp-in">
     <input id="spotInput" type="search" placeholder="App ya game dhoondo...">
@@ -373,18 +388,20 @@ img,svg{display:block}
   <ul id="spL"></ul>
 </dialog>
 
-<!-- Frosted Glass & Theme Settings Dialog -->
+<!-- Glass Settings (Default: Day / Light, Opacity 0.48, Blur 14px) -->
 <dialog id="setDlg" class="gl">
-  <div class="head"><h2>Glass &amp; Theme Settings</h2><button class="icon-btn" onclick="document.getElementById('setDlg').close()">✕</button></div>
-  <div style="display:grid;gap:14px;">
-    <label>Theme Mode:
-      <select id="themeSel" class="w-in" style="margin-top:6px;">
-        <option value="light">Light Frosted Glass</option>
-        <option value="dark">Dark Frosted Glass</option>
-      </select>
-    </label>
-    <label>Glass Safedi (Opacity): <input id="gaRange" type="range" min="0.35" max="0.95" step="0.02" value="0.67"></label>
-    <label>Glass Blur (Dhundhlapan): <input id="gbRange" type="range" min="6" max="40" step="2" value="22"></label>
+  <div style="padding:20px;">
+    <div class="head"><h2>Glass &amp; Theme Settings</h2><button class="icon-btn" onclick="document.getElementById('setDlg').close()">✕</button></div>
+    <div style="display:grid;gap:14px;">
+      <label>Theme Mode:
+        <select id="themeSel" class="w-in" style="margin-top:6px;">
+          <option value="light" selected>Light Frosted Glass</option>
+          <option value="dark">Dark Frosted Glass</option>
+        </select>
+      </label>
+      <label>Glass Safedi (Opacity): <input id="gaRange" type="range" min="0.30" max="0.95" step="0.02" value="0.48" style="width:100%;"></label>
+      <label>Glass Blur (Dhundhlapan): <input id="gbRange" type="range" min="4" max="36" step="2" value="14" style="width:100%;"></label>
+    </div>
   </div>
 </dialog>
 
@@ -408,7 +425,39 @@ img,svg{display:block}
   function safeUrl(u = "") { return /^https:\/\//i.test(u.trim()) ? u.trim() : ""; }
   function ratingTxt(a) { return a.ratingCount ? (a.ratingSum / a.ratingCount).toFixed(1) + " ★" : "5.0 ★"; }
 
-  // Floating App Icons Wallpaper (#wall)
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove("on"), 2400);
+  }
+
+  // Share Direct App Link
+  window.shareAppById = async id => {
+    const item = allApps.find(a => a.id === id);
+    if (!item) return;
+    const shareUrl = `${location.origin}/?app=${encodeURIComponent(item.id)}`;
+    const shareData = {
+      title: `${item.name} - GenZ App Store`,
+      text: `Download ${item.name} (v${item.version}) from GenZ App Store:`,
+      url: shareUrl
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("✓ App link copied! Ab kahin bhi paste karein.");
+      }
+    } catch (e) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("✓ App link copied!");
+      } catch (_) {}
+    }
+  };
+
   function buildWallpaper(apps) {
     const wall = document.getElementById("wall");
     wall.innerHTML = "";
@@ -428,7 +477,6 @@ img,svg{display:block}
     });
   }
 
-  // Tab Navigation
   function switchTab(tabName) {
     ["store", "games", "myapps", "detail"].forEach(t => document.getElementById("tab-" + t).hidden = (t !== tabName));
     document.querySelectorAll("[data-tab]").forEach(b => {
@@ -444,7 +492,6 @@ img,svg{display:block}
   }
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-  // Install & Download Counter
   async function installApp(item) {
     const url = safeUrl(item.apkUrl);
     if (!url) return;
@@ -459,37 +506,32 @@ img,svg{display:block}
     } catch (e) {}
   }
 
-  // Floating Glass Window + Mac Dock (From Your Mera Store Design)
   function openGlassWindow(item) {
-    if (openWins.has(item.id)) {
-      const w = openWins.get(item.id);
-      w.classList.remove("min");
-      return;
-    }
+    if (openWins.has(item.id)) { openWins.get(item.id).classList.remove("min"); return; }
     const desk = document.getElementById("desk");
     const win = document.createElement("div");
-    win.className = "win gl front";
-    win.style.cssText = "left:6vw;top:84px;width:min(420px,88vw);height:min(640px,76dvh);";
-    const targetUrl = safeUrl(item.posterUrl) || safeUrl(item.iconUrl);
+    win.className = "win gl";
+    win.style.cssText = "left:4vw;top:80px;width:min(400px,92vw);height:min(520px,72dvh);";
     win.innerHTML = `
       <div class="win-bar">
-        <div class="ico" style="--s:30px"><div class="face"><img src="${esc(safeUrl(item.iconUrl))}"></div></div>
+        <div class="ico" style="--s:28px"><div class="face"><img src="${esc(safeUrl(item.iconUrl))}"></div></div>
         <b>${esc(item.name)}</b>
-        <button class="icon-btn min-w" title="Minimize">−</button>
-        <button class="icon-btn max-w" title="Maximize">□</button>
-        <button class="icon-btn cls-w" title="Close">✕</button>
+        <button class="icon-btn min-w">−</button>
+        <button class="icon-btn cls-w">✕</button>
       </div>
-      <div class="win-body" style="padding:18px;overflow:auto;color:#0f172a;">
+      <div class="win-body" style="padding:16px;overflow:auto;color:#0f172a;">
         <h3 style="margin-bottom:6px;">${esc(item.name)} (v${esc(item.version)})</h3>
-        <p style="font-size:14px;color:#475569;margin-bottom:12px;">${esc(item.description)}</p>
-        <button class="btn btn-fill btn-sm" id="wInst_${item.id}">Download APK (${esc(item.size)})</button>
+        <p style="font-size:14px;color:#475569;margin-bottom:14px;">${esc(item.description)}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-fill btn-sm" id="wInst_${item.id}">Download APK (${esc(item.size)})</button>
+          <button class="btn btn-soft btn-sm" onclick="shareAppById('${item.id}')">🔗 Share</button>
+        </div>
       </div>
     `;
     desk.appendChild(win);
     openWins.set(item.id, win);
     win.querySelector(`#wInst_${item.id}`).onclick = () => installApp(item);
     win.querySelector(".min-w").onclick = () => win.classList.add("min");
-    win.querySelector(".max-w").onclick = () => win.classList.toggle("max");
     win.querySelector(".cls-w").onclick = () => { win.remove(); openWins.delete(item.id); updateDock(); };
     updateDock();
   }
@@ -508,12 +550,10 @@ img,svg{display:block}
     });
   }
 
-  // Render Storefront
   function renderStore() {
     const list = allApps.filter(a => activeCat === "All" || (a.category || "").toLowerCase() === activeCat.toLowerCase());
     document.getElementById("appCountLbl").textContent = list.length + " Apps";
 
-    // Featured Banners
     const featBox = document.getElementById("featBanner");
     const featured = list.filter(a => a.isSponsored);
     const banners = featured.length ? featured : list.slice(0, 2);
@@ -523,17 +563,19 @@ img,svg{display:block}
       return `
         <article class="banner" style="--c:#005f40;--ci:#fff" onclick="openAppDetail('${b.id}')">
           <div class="b-txt">
-            <span style="font-size:12px;font-weight:700;opacity:.85;margin-bottom:4px;">${b.isSponsored ? "SPONSORED • FEATURED" : "FEATURED"}</span>
+            <span style="font-size:11.5px;font-weight:700;opacity:.85;margin-bottom:4px;">${b.isSponsored ? "SPONSORED • FEATURED" : "FEATURED"}</span>
             <h2>${esc(b.name)}</h2>
             <p>${esc(b.description)}</p>
-            <button class="btn btn-sm" onclick="event.stopPropagation();installById('${b.id}')">Install • ${esc(b.size)}</button>
+            <div class="b-btns">
+              <button class="btn btn-sm btn-w" onclick="event.stopPropagation();installById('${b.id}')">Install • ${esc(b.size)}</button>
+              <button class="btn btn-sm btn-g" onclick="event.stopPropagation();shareAppById('${b.id}')">🔗 Share</button>
+            </div>
           </div>
           <div class="b-art"><img class="shot" src="${esc(art)}" alt=""></div>
         </article>
       `;
     }).join("");
 
-    // App Rows
     const rows = document.getElementById("storeRows");
     if (!list.length) { rows.innerHTML = "<p style='color:var(--mute);'>Is category mein abhi koi app nahi hai.</p>"; return; }
     rows.innerHTML = list.map((item, idx) => `
@@ -546,7 +588,10 @@ img,svg{display:block}
             <span>${esc(item.category)} • ${ratingTxt(item)} • ${(item.downloads || 0)}+</span>
           </div>
         </div>
-        <button class="btn btn-soft btn-sm" onclick="installById('${item.id}')">Install</button>
+        <div class="row-acts">
+          <button class="icon-btn" title="Share App Link" onclick="event.stopPropagation();shareAppById('${item.id}')">🔗</button>
+          <button class="btn btn-soft btn-sm" onclick="event.stopPropagation();installById('${item.id}')">Install</button>
+        </div>
       </div>
     `).join("");
   }
@@ -569,6 +614,7 @@ img,svg{display:block}
     document.getElementById("dDesc").textContent = item.description || "";
     document.getElementById("dInstallBtn").textContent = `Install APK (${item.size})`;
     document.getElementById("dInstallBtn").onclick = () => installApp(item);
+    document.getElementById("dShareBtn").onclick = () => shareAppById(item.id);
     document.getElementById("dWindowBtn").onclick = () => openGlassWindow(item);
 
     const shotsBox = document.getElementById("dShots");
@@ -585,7 +631,7 @@ img,svg{display:block}
     box.innerHTML = snap.empty ? "<p style='font-size:14px;color:var(--mute);'>Abhi koi review nahi hai.</p>" :
       snap.docs.map(d => {
         const r = d.data();
-        return `<div style="padding:10px 0;border-bottom:1px solid var(--line);"><strong>${esc(r.user)}</strong> • <span style="color:var(--acc);">${"★".repeat(r.stars || 5)}</span><p style="font-size:14.5px;color:var(--mute);">${esc(r.text)}</p></div>`;
+        return `<div style="padding:10px 0;border-bottom:1px solid var(--line);"><strong>${esc(r.user)}</strong> • <span style="color:var(--acc);">${"★".repeat(r.stars || 5)}</span><p style="font-size:14px;color:var(--mute);">${esc(r.text)}</p></div>`;
       }).join("");
   }
 
@@ -612,7 +658,6 @@ img,svg{display:block}
     renderStore();
   };
 
-  // Meri Apps Home Screen Board + Jiggle Mode
   function renderMyApps() {
     const ids = JSON.parse(localStorage.getItem("meri_apps") || "[]");
     const mine = allApps.filter(a => ids.includes(a.id));
@@ -638,7 +683,6 @@ img,svg{display:block}
     renderMyApps();
   };
 
-  // Category Chips
   document.querySelectorAll("#catChips button").forEach(b => b.onclick = () => {
     document.querySelectorAll("#catChips button").forEach(x => x.removeAttribute("aria-current"));
     b.setAttribute("aria-current", "true");
@@ -646,7 +690,6 @@ img,svg{display:block}
     renderStore();
   });
 
-  // Ctrl+K Spotlight Search
   const spot = document.getElementById("spot");
   const spotInput = document.getElementById("spotInput");
   function renderSpot(q = "") {
@@ -654,8 +697,8 @@ img,svg{display:block}
     const hits = allApps.filter(a => (a.name || "").toLowerCase().includes(term) || (a.category || "").toLowerCase().includes(term));
     document.getElementById("spL").innerHTML = hits.map(a => `
       <li onclick="spot.close();openAppDetail('${a.id}')">
-        <div class="ico" style="--s:42px"><div class="face"><img src="${esc(safeUrl(a.iconUrl))}"></div></div>
-        <div class="sp-t"><b>${esc(a.name)}</b><small>${esc(a.category)} • ${esc(a.size)}</small></div>
+        <div class="ico" style="--s:40px"><div class="face"><img src="${esc(safeUrl(a.iconUrl))}"></div></div>
+        <div style="min-width:0;flex:1;"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(a.name)}</b><small style="color:var(--mute);">${esc(a.category)} • ${esc(a.size)}</small></div>
       </li>
     `).join("") || "<li style='color:var(--mute);'>Koi app nahi mila</li>";
   }
@@ -665,13 +708,13 @@ img,svg{display:block}
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); spot.showModal(); renderSpot(); spotInput.focus(); }
   });
 
-  // Settings (Frosted Glass Opacity, Blur & Theme)
+  // Glass & Theme Settings (Default: Day / Light, Opacity 0.48, Blur 14px)
   document.getElementById("openSetBtn").onclick = () => document.getElementById("setDlg").showModal();
   document.getElementById("themeSel").onchange = e => document.documentElement.dataset.theme = e.target.value;
   document.getElementById("gaRange").oninput = e => document.documentElement.style.setProperty("--ga", e.target.value);
   document.getElementById("gbRange").oninput = e => document.documentElement.style.setProperty("--gb", e.target.value + "px");
 
-  // Mini Games & Tools (Speed Tap, Budget, Parchi, Stopwatch)
+  // Mini Games & Tools
   let gScore = 0, gBest = Number(localStorage.getItem("ms_best") || 0);
   document.getElementById("gBest").textContent = gBest;
   document.getElementById("gTapBtn").onclick = () => {
@@ -712,11 +755,13 @@ img,svg{display:block}
   };
   document.getElementById("swZero").onclick = () => { clearInterval(swTimer); swTimer = null; swMs = 0; document.getElementById("swTime").textContent = "00:00.0"; };
 
-  // Fetch Apps from Firebase
+  // Fetch Apps & Open Shared Link Directly (?app=ID)
   db.collection("apps").orderBy("createdAt", "desc").get().then(snap => {
     allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     buildWallpaper(allApps);
     renderStore();
+    const sharedId = new URLSearchParams(location.search).get("app");
+    if (sharedId) openAppDetail(sharedId);
   });
 </script>
 </body>
