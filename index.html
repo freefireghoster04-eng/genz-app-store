@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GenZ Store - Apps, Games &amp; Web Apps</title>
+<title>GenZ Store - Apps, Games &amp; Tools</title>
 <meta name="description" content="GenZ App Store: apni web apps, APK aur HTML apps ek jagah rakho, install karo aur chalao.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://googleapis.com">
@@ -37,7 +37,6 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Latin","Anek Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-body:has(#dock:not([hidden])){padding-bottom:calc(168px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{list-style:none;padding:0}
 a{color:inherit;text-decoration:none}
@@ -76,11 +75,11 @@ img,svg{display:block;max-width:100%}
 .icon-btn{width:36px;height:36px;border:0;border-radius:50%;background:var(--tone);display:grid;place-items:center;color:var(--ink);flex:none;font-size:15px}
 .icon-btn:hover{background:var(--tone2)}
 
-/* App Icon */
-.ico{position:relative;display:block;flex:none;width:var(--s,54px);height:var(--s,54px)}
-.face{position:relative;width:100%;height:100%;border-radius:22.5%;overflow:hidden;display:grid;place-items:center}
-.face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgb(255 255 255/.26),transparent 46%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 1px rgb(255 255 255/.55),inset 0 0 0 .5px rgb(0 0 0/.12)}
-.face img{width:100%;height:100%;object-fit:cover}
+/* App Icon (Fixed Square Aspect Ratio) */
+.ico{position:relative;display:block;flex:none;width:var(--s,54px);height:var(--s,54px);min-width:var(--s,54px);min-height:var(--s,54px)}
+.face{position:relative;width:100%;height:100%;border-radius:22.5%;overflow:hidden;display:grid;place-items:center;background:#fff}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgb(255 255 255/.26),transparent 46%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 1px rgb(255 255 255/.55),inset 0 0 0 .5px rgb(0 0 0/.12);pointer-events:none}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Chips & Sections */
 .chips{max-width:100%;margin-top:12px;padding:4px;border-radius:99px}
@@ -93,7 +92,7 @@ img,svg{display:block;max-width:100%}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
 .head h1,.head h2{font-size:clamp(20px,3vw,24px);line-height:1.2;font-weight:700}
 
-/* Mobile-First Featured Banner (Zero Overflow!) */
+/* Featured Banner */
 .feat{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:14px;padding-bottom:6px}
 .feat::-webkit-scrollbar{display:none}
 .banner{
@@ -117,7 +116,7 @@ img,svg{display:block;max-width:100%}
 .b-art .shot{width:100%;height:150px;border-radius:16px;object-fit:cover;outline:3px solid rgb(255 255 255/.35)}
 @media(min-width:680px){.b-art .shot{height:200px}}
 
-/* Mobile-Safe App Rows (Buttons never overflow!) */
+/* App Rows */
 .rows{display:grid;grid-template-columns:1fr;gap:4px}
 @media(min-width:740px){.rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}}
 .row{position:relative;display:flex;align-items:center;gap:10px;padding:10px 0;min-width:0;width:100%}
@@ -147,12 +146,12 @@ img,svg{display:block;max-width:100%}
 @keyframes jig{from{rotate:-1.7deg}to{rotate:1.7deg}}
 .t-del{position:absolute;z-index:2;left:4px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:12px}
 
-/* Detail View */
-.d-id{display:flex;align-items:center;gap:14px;min-width:0}
-.d-id .ico{--s:clamp(72px,15vw,120px)}
-.d-id>div{min-width:0;flex:1}
-.d-id h1{font-size:clamp(24px,5vw,42px);line-height:1.08;font-weight:750;word-break:break-word}
-.d-id p{color:var(--acc);font-weight:600;margin-top:3px;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+/* Detail View (Fixed Square Icon + Clickable Screenshots) */
+.d-id{display:flex;align-items:center;gap:16px;min-width:0}
+.d-id .ico{--s:clamp(82px,14vw,112px)}
+.d-info{min-width:0;flex:1}
+.d-info h1{font-size:clamp(24px,4.5vw,38px);line-height:1.1;font-weight:750;word-break:break-word}
+.d-info p{color:var(--acc);font-weight:600;margin-top:3px;font-size:14.5px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 .stats div{display:flex;flex-direction:column-reverse;padding:0 6px}
 .stats div:nth-child(2){border-left:1px solid var(--line);border-right:1px solid var(--line)}
@@ -160,22 +159,31 @@ img,svg{display:block;max-width:100%}
 .stats dt{color:var(--mute);font-size:12.5px}
 .shots{display:flex;gap:12px;overflow-x:auto;margin:14px 0;padding-bottom:8px;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
-.shot{height:260px;flex:none;border-radius:16px;outline:3px solid rgb(var(--g)/.6);box-shadow:0 10px 20px -8px var(--fall)}
+.shot{height:260px;flex:none;border-radius:16px;outline:3px solid rgb(var(--g)/.6);box-shadow:0 10px 20px -8px var(--fall);cursor:zoom-in;transition:transform .18s ease}
+.shot:hover{transform:scale(1.02)}
 .stars{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}
 .stars button{width:40px;height:38px;border:0;background:var(--tone);border-radius:10px;color:var(--mute);font-weight:700}
 .stars button.on{background:var(--acc);color:var(--acc-ink)}
 
-/* Floating Glass Windows & Mac Dock */
-#desk{position:fixed;inset:0;z-index:40;pointer-events:none}
-.win{position:absolute;display:flex;flex-direction:column;padding:0 7px 7px;border-radius:26px;pointer-events:auto;animation:pop .25s ease}
-.win.min{opacity:0;visibility:hidden;transform:translateY(110px) scale(.66)}
-@keyframes pop{from{transform:translateY(24px) scale(.95);opacity:0}}
-.win-bar{display:flex;flex:none;align-items:center;gap:6px;height:48px;padding:0 8px;border-radius:22px}
-.win-bar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:15px}
-.win-body{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#fff}
-#dock{position:fixed;z-index:60;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px;height:60px;padding:0 12px 8px;border-radius:20px}
-#dock button{border:0;padding:0;background:none;border-radius:22.5%}
-#dock .ico{--s:44px}
+/* Full-Screen Screenshot Lightbox Viewer */
+#imgViewer{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(10,14,12,0.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;
+}
+#imgViewer.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#imgViewer img{
+  max-width:94vw;max-height:80vh;border-radius:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.6);object-fit:contain;
+}
+.iv-bar{display:flex;align-items:center;gap:14px;margin-top:14px}
+.iv-btn{
+  background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.3);
+  padding:8px 18px;border-radius:99px;font-weight:600;font-size:14px;backdrop-filter:blur(10px);
+}
+.iv-btn:hover{background:rgba(255,255,255,0.3)}
 
 /* Search & Settings Dialogs */
 #spot,#setDlg{margin:auto;padding:0;border:0;width:min(540px,calc(100vw - 24px));max-height:78dvh;border-radius:26px;overflow:hidden;color:var(--ink);--ga:.88}
@@ -203,7 +211,6 @@ img,svg{display:block;max-width:100%}
   .search{max-width:360px;margin-left:auto}
   .search kbd{display:block}
   .add-top{display:inline-flex!important}
-  #dock{bottom:14px}
 }
 </style>
 <script>
@@ -322,13 +329,13 @@ img,svg{display:block;max-width:100%}
     </div>
   </section>
 
-  <!-- APP DETAIL VIEW -->
+  <!-- APP DETAIL VIEW (Window button removed, Square Icon fixed, Clickable Screenshots) -->
   <section id="tab-detail" hidden>
     <button class="btn btn-sm gl" style="margin-top:14px;" onclick="switchTab('store')">← Wapas Store</button>
     <div class="sheet gl">
       <div class="d-id">
-        <div class="ico"><div class="face"><img id="dIcon" src="" alt="Icon"></div></div>
-        <div>
+        <div class="ico"><div class="face"><img id="dIcon" src="" alt="App Icon"></div></div>
+        <div class="d-info">
           <h1 id="dName">App Name</h1>
           <p id="dDev">Md Asif Ali</p>
           <p style="color:var(--mute);font-weight:400;font-size:13px;" id="dPkg">com.genz.app</p>
@@ -341,10 +348,9 @@ img,svg{display:block;max-width:100%}
         <div><dd id="dSize">20 MB</dd><dt id="dVer">v1.0</dt></div>
       </dl>
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button class="btn btn-fill" style="flex:1;min-width:160px;" id="dInstallBtn">Install APK</button>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button class="btn btn-fill" style="flex:1;min-width:170px;" id="dInstallBtn">Install APK</button>
         <button class="btn btn-soft" id="dShareBtn">🔗 Share Link</button>
-        <button class="btn" id="dWindowBtn">🪟 Window</button>
       </div>
 
       <div class="shots" id="dShots"></div>
@@ -366,6 +372,16 @@ img,svg{display:block;max-width:100%}
   </section>
 </main>
 
+<!-- Full-Screen Screenshot Lightbox Viewer -->
+<div id="imgViewer" onclick="if(event.target.id==='imgViewer')closeLightbox()">
+  <img id="ivImg" src="" alt="Full Screenshot">
+  <div class="iv-bar">
+    <button class="iv-btn" id="ivPrev">← Pichhla</button>
+    <button class="iv-btn" onclick="closeLightbox()">✕ Band Karein</button>
+    <button class="iv-btn" id="ivNext">Agla →</button>
+  </div>
+</div>
+
 <!-- Bottom Mobile Nav -->
 <nav class="nav-bot gl">
   <div class="lens" id="navLens"></div>
@@ -375,8 +391,6 @@ img,svg{display:block;max-width:100%}
   <button onclick="location.href='/admin.html'" data-idx="3">Add karo</button>
 </nav>
 
-<div id="desk"></div>
-<div id="dock" class="gl" hidden></div>
 <div id="toast" class="gl"></div>
 
 <!-- Ctrl+K Search -->
@@ -419,11 +433,20 @@ img,svg{display:block;max-width:100%}
   const db = firebase.firestore();
 
   let allApps = [], activeCat = "All", currentApp = null, pickStar = 5, jigMode = false;
-  const openWins = new Map();
+  let currentShots = [], currentShotIdx = 0;
 
   function esc(s = "") { return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
   function safeUrl(u = "") { return /^https:\/\//i.test(u.trim()) ? u.trim() : ""; }
   function ratingTxt(a) { return a.ratingCount ? (a.ratingSum / a.ratingCount).toFixed(1) + " ★" : "5.0 ★"; }
+
+  // Play Store Number Formatter (1000 -> 1K+, 10000 -> 10K+, 1000000 -> 1M+, 10000000 -> 10M+)
+  function formatDownloads(num) {
+    const n = Number(num) || 0;
+    if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace(/\.0$/, "") + "B+";
+    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M+";
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K+";
+    return n + "+";
+  }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -432,6 +455,23 @@ img,svg{display:block;max-width:100%}
     clearTimeout(t._tm);
     t._tm = setTimeout(() => t.classList.remove("on"), 2400);
   }
+
+  // Screenshot Lightbox Functions
+  window.openLightbox = idx => {
+    if (!currentShots.length) return;
+    currentShotIdx = (idx + currentShots.length) % currentShots.length;
+    document.getElementById("ivImg").src = currentShots[currentShotIdx];
+    document.getElementById("imgViewer").classList.add("open");
+  };
+  window.closeLightbox = () => document.getElementById("imgViewer").classList.remove("open");
+  document.getElementById("ivPrev").onclick = () => openLightbox(currentShotIdx - 1);
+  document.getElementById("ivNext").onclick = () => openLightbox(currentShotIdx + 1);
+  document.addEventListener("keydown", e => {
+    if (!document.getElementById("imgViewer").classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") openLightbox(currentShotIdx - 1);
+    if (e.key === "ArrowRight") openLightbox(currentShotIdx + 1);
+  });
 
   // Share Direct App Link
   window.shareAppById = async id => {
@@ -489,6 +529,7 @@ img,svg{display:block;max-width:100%}
       }
     });
     if (tabName === "myapps") renderMyApps();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
@@ -501,53 +542,9 @@ img,svg{display:block;max-width:100%}
     try {
       await db.collection("apps").doc(item.id).update({ downloads: firebase.firestore.FieldValue.increment(1) });
       item.downloads = (item.downloads || 0) + 1;
-      if (currentApp && currentApp.id === item.id) document.getElementById("dDownloads").textContent = item.downloads + "+";
+      if (currentApp && currentApp.id === item.id) document.getElementById("dDownloads").textContent = formatDownloads(item.downloads);
       renderStore();
     } catch (e) {}
-  }
-
-  function openGlassWindow(item) {
-    if (openWins.has(item.id)) { openWins.get(item.id).classList.remove("min"); return; }
-    const desk = document.getElementById("desk");
-    const win = document.createElement("div");
-    win.className = "win gl";
-    win.style.cssText = "left:4vw;top:80px;width:min(400px,92vw);height:min(520px,72dvh);";
-    win.innerHTML = `
-      <div class="win-bar">
-        <div class="ico" style="--s:28px"><div class="face"><img src="${esc(safeUrl(item.iconUrl))}"></div></div>
-        <b>${esc(item.name)}</b>
-        <button class="icon-btn min-w">−</button>
-        <button class="icon-btn cls-w">✕</button>
-      </div>
-      <div class="win-body" style="padding:16px;overflow:auto;color:#0f172a;">
-        <h3 style="margin-bottom:6px;">${esc(item.name)} (v${esc(item.version)})</h3>
-        <p style="font-size:14px;color:#475569;margin-bottom:14px;">${esc(item.description)}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-fill btn-sm" id="wInst_${item.id}">Download APK (${esc(item.size)})</button>
-          <button class="btn btn-soft btn-sm" onclick="shareAppById('${item.id}')">🔗 Share</button>
-        </div>
-      </div>
-    `;
-    desk.appendChild(win);
-    openWins.set(item.id, win);
-    win.querySelector(`#wInst_${item.id}`).onclick = () => installApp(item);
-    win.querySelector(".min-w").onclick = () => win.classList.add("min");
-    win.querySelector(".cls-w").onclick = () => { win.remove(); openWins.delete(item.id); updateDock(); };
-    updateDock();
-  }
-
-  function updateDock() {
-    const dock = document.getElementById("dock");
-    dock.innerHTML = "";
-    dock.hidden = openWins.size === 0;
-    openWins.forEach((win, id) => {
-      const app = allApps.find(a => a.id === id);
-      if (!app) return;
-      const b = document.createElement("button");
-      b.innerHTML = `<div class="ico"><div class="face"><img src="${esc(safeUrl(app.iconUrl))}"></div></div>`;
-      b.onclick = () => win.classList.toggle("min");
-      dock.appendChild(b);
-    });
   }
 
   function renderStore() {
@@ -585,7 +582,7 @@ img,svg{display:block;max-width:100%}
           <div class="ico"><div class="face"><img src="${esc(safeUrl(item.iconUrl))}" alt=""></div></div>
           <div class="row-txt">
             <b>${esc(item.name)}</b>
-            <span>${esc(item.category)} • ${ratingTxt(item)} • ${(item.downloads || 0)}+</span>
+            <span>${esc(item.category)} • ${ratingTxt(item)} • ${formatDownloads(item.downloads)}</span>
           </div>
         </div>
         <div class="row-acts">
@@ -607,19 +604,18 @@ img,svg{display:block;max-width:100%}
     document.getElementById("dDev").textContent = item.developer || "Md Asif Ali";
     document.getElementById("dPkg").textContent = item.packageName || "com.genz.app";
     document.getElementById("dRating").textContent = ratingTxt(item);
-    document.getElementById("dRevCnt").textContent = (item.ratingCount || 0) + " reviews";
-    document.getElementById("dDownloads").textContent = (item.downloads || 0) + "+";
+    document.getElementById("dRevCnt").textContent = formatDownloads(item.ratingCount || 0).replace("+", "") + " reviews";
+    document.getElementById("dDownloads").textContent = formatDownloads(item.downloads);
     document.getElementById("dSize").textContent = item.size || "-";
     document.getElementById("dVer").textContent = "v" + (item.version || "1.0");
     document.getElementById("dDesc").textContent = item.description || "";
     document.getElementById("dInstallBtn").textContent = `Install APK (${item.size})`;
     document.getElementById("dInstallBtn").onclick = () => installApp(item);
     document.getElementById("dShareBtn").onclick = () => shareAppById(item.id);
-    document.getElementById("dWindowBtn").onclick = () => openGlassWindow(item);
 
+    currentShots = (item.screenshots || "").split(",").map(s => safeUrl(s)).filter(Boolean);
     const shotsBox = document.getElementById("dShots");
-    shotsBox.innerHTML = (item.screenshots || "").split(",").map(s => s.trim()).filter(Boolean)
-      .map(u => safeUrl(u) ? `<img class="shot" src="${esc(safeUrl(u))}" alt="">` : "").join("");
+    shotsBox.innerHTML = currentShots.map((u, idx) => `<img class="shot" src="${esc(u)}" alt="Screenshot ${idx + 1}" onclick="openLightbox(${idx})">`).join("");
 
     switchTab("detail");
     loadReviews(item.id);
@@ -653,7 +649,7 @@ img,svg{display:block;max-width:100%}
     currentApp.ratingCount = (currentApp.ratingCount || 0) + 1;
     document.getElementById("rMsg").value = "";
     document.getElementById("dRating").textContent = ratingTxt(currentApp);
-    document.getElementById("dRevCnt").textContent = currentApp.ratingCount + " reviews";
+    document.getElementById("dRevCnt").textContent = formatDownloads(currentApp.ratingCount).replace("+", "") + " reviews";
     loadReviews(currentApp.id);
     renderStore();
   };
@@ -708,7 +704,6 @@ img,svg{display:block;max-width:100%}
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); spot.showModal(); renderSpot(); spotInput.focus(); }
   });
 
-  // Glass & Theme Settings (Default: Day / Light, Opacity 0.48, Blur 14px)
   document.getElementById("openSetBtn").onclick = () => document.getElementById("setDlg").showModal();
   document.getElementById("themeSel").onchange = e => document.documentElement.dataset.theme = e.target.value;
   document.getElementById("gaRange").oninput = e => document.documentElement.style.setProperty("--ga", e.target.value);
@@ -755,7 +750,6 @@ img,svg{display:block;max-width:100%}
   };
   document.getElementById("swZero").onclick = () => { clearInterval(swTimer); swTimer = null; swMs = 0; document.getElementById("swTime").textContent = "00:00.0"; };
 
-  // Fetch Apps & Open Shared Link Directly (?app=ID)
   db.collection("apps").orderBy("createdAt", "desc").get().then(snap => {
     allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     buildWallpaper(allApps);
