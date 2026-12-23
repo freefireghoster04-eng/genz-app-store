@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>GenZ Developer Console - Full Control</title>
+  <title>GenZ Developer Console</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
@@ -13,7 +13,7 @@
       color: #f8fafc;
       max-width: 580px;
       margin: auto;
-      padding: 20px;
+      padding: 16px;
     }
     .glass-box {
       background: rgba(255, 255, 255, 0.06);
@@ -21,11 +21,11 @@
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    h1 { font-size: 1.35rem; margin-bottom: 14px; }
-    h2 { font-size: 1.1rem; margin-bottom: 12px; }
+    h1 { font-size: 1.3rem; margin-bottom: 12px; }
+    h2 { font-size: 1.08rem; margin-bottom: 12px; }
     label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; margin-top: 6px; }
     input, select, textarea, button {
       width: 100%; padding: 11px 13px; margin-bottom: 10px; border-radius: 12px;
@@ -39,7 +39,6 @@
     .btn-green { background: #16a34a; }
     .btn-red { background: #dc2626; padding: 7px 11px; width: auto; margin: 0; font-size: 0.8rem; }
     .btn-blue { background: #0284c7; padding: 7px 11px; width: auto; margin: 0; font-size: 0.8rem; }
-    .top-actions { display: flex; gap: 8px; }
     .btn-small { width: auto; padding: 8px 12px; background: #475569; margin: 0; font-size: 0.82rem; }
     .hidden { display: none; }
     .app-card {
@@ -69,21 +68,18 @@
 
   <div id="consoleArea" class="hidden">
     <div class="glass-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <h1 style="margin:0;">Play Console Publisher</h1>
-        <div class="top-actions">
-          <button id="tokenBtn" class="btn-small" type="button">Set Token</button>
-          <button id="logoutBtn" class="btn-small" type="button">Logout</button>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h1 style="margin:0;">Publish App Live</h1>
+        <button id="logoutBtn" class="btn-small" type="button">Logout</button>
       </div>
       <p id="status"></p>
       <form id="publishForm">
         <input id="name" placeholder="App Name (e.g. MELVI)" required>
         <input id="packageName" placeholder="Package Name (e.g. com.melvi.music)" required>
-        <input id="developer" value="Md Asif Ali" placeholder="Admin / Developer Name" required>
+        <input id="developer" value="Md Asif Ali" placeholder="Developer Name" required>
         <div style="display:flex; gap:8px;">
           <input id="version" placeholder="Version (e.g. 1.0.0)" required>
-          <input id="size" placeholder="Size (auto-detects)" required>
+          <input id="size" placeholder="Size (e.g. 23.6 MB)" required>
         </div>
         <select id="category">
           <option value="Music">Music</option>
@@ -92,6 +88,23 @@
           <option value="Tools">Tools</option>
           <option value="Productivity">Productivity</option>
         </select>
+
+        <div class="check-row">
+          <input id="isSponsored" type="checkbox">
+          <label for="isSponsored" style="margin:0; color:#f8fafc;">Mark as Sponsored / Featured Banner</label>
+        </div>
+
+        <label>1. App Logo / Icon (Auto-Uploads)</label>
+        <input id="iconFile" type="file" accept="image/*" required>
+
+        <label>2. Feature Banner Poster (Optional - Auto-Uploads)</label>
+        <input id="posterFile" type="file" accept="image/*">
+
+        <label>3. App Screenshots (Multiple Allowed - Auto-Uploads)</label>
+        <input id="screenshotFiles" type="file" accept="image/*" multiple>
+
+        <label>4. Paste GitHub Release APK Link</label>
+        <input id="apkUrl" type="url" placeholder="Paste APK download URL here..." required>
 
         <div class="grid-3">
           <div>
@@ -108,31 +121,13 @@
           </div>
         </div>
 
-        <div class="check-row">
-          <input id="isSponsored" type="checkbox">
-          <label for="isSponsored" style="margin:0; color:#f8fafc;">Mark as Sponsored / Featured Banner</label>
-        </div>
-
-        <label>1. App Logo / Icon (Required)</label>
-        <input id="iconFile" type="file" accept="image/*" required>
-
-        <label>2. Feature Banner Poster (Optional - Landscape)</label>
-        <input id="posterFile" type="file" accept="image/*">
-
-        <label>3. App Screenshots (Multiple Allowed)</label>
-        <input id="screenshotFiles" type="file" accept="image/*" multiple>
-
-        <label>4. Select APK File (Auto Uploads)</label>
-        <input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required>
-
         <textarea id="description" rows="4" placeholder="Full App Description & Features" required></textarea>
-        <button id="submitBtn" type="submit" class="btn-green">Upload Everything &amp; Publish Live</button>
+        <button id="submitBtn" type="submit" class="btn-green">Upload Images &amp; Publish Live</button>
       </form>
     </div>
 
-    <!-- Manage Live Apps: Edit Downloads, Ratings, Sponsored & Add Custom Reviews -->
     <div class="glass-box">
-      <h2>Manage Live Apps (Edit Downloads &amp; Ratings)</h2>
+      <h2>Manage Live Apps (Downloads, Ratings &amp; Share)</h2>
       <div id="appsList"></div>
     </div>
   </div>
@@ -140,20 +135,6 @@
   <script>
     const CLOUD_NAME = "ezr0ejpt";
     const UPLOAD_PRESET = "genz_preset";
-    const GITHUB_OWNER = "freefireghoster04-eng";
-    const GITHUB_REPO = "genz-app-store";
-
-    function getGitHubToken(forceAsk = false) {
-      let token = localStorage.getItem("gh_token");
-      if (!token || token === "null" || forceAsk) {
-        const entered = prompt("Paste your GitHub Classic Token (ghp_...):");
-        if (entered && entered.trim()) {
-          token = entered.trim();
-          localStorage.setItem("gh_token", token);
-        }
-      }
-      return token;
-    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyDKnL_R-Q78oRRW0Vd4upH41pqbt25kd_s",
@@ -170,16 +151,6 @@
     const status = document.getElementById("status");
     const submitBtn = document.getElementById("submitBtn");
 
-    document.getElementById("tokenBtn").onclick = () => {
-      const t = getGitHubToken(true);
-      if (t) status.textContent = "✓ GitHub Token saved on this device.";
-    };
-
-    document.getElementById("apkFile").addEventListener("change", e => {
-      const f = e.target.files[0];
-      if (f) document.getElementById("size").value = (f.size / (1024 * 1024)).toFixed(1) + " MB";
-    });
-
     async function uploadImageToCloudinary(file) {
       if (!file) return "";
       const url = ["https:/", "api." + "cloudinary.com", "v1_1", CLOUD_NAME, "image", "upload"].join("/");
@@ -192,89 +163,52 @@
       return data.secure_url;
     }
 
-    async function uploadApkToGitHub(file, appName, version, token) {
-      const safeFileName = appName.toLowerCase().replace(/[^a-z0-9]/g, "-") + "-v" + version + "-" + Date.now() + ".apk";
-      const filePath = "apks/" + safeFileName;
-      const apiUrl = ["https:/", "api." + "github.com", "repos", GITHUB_OWNER, GITHUB_REPO, "contents", filePath].join("/");
-
-      const base64Content = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-
-      const res = await fetch(apiUrl, {
-        method: "PUT",
-        headers: {
-          "Authorization": "Bearer " + token,
-          "Accept": "application/vnd.github+json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ message: "Upload " + safeFileName, content: base64Content })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 401) {
-          localStorage.removeItem("gh_token");
-          throw new Error("Bad credentials — Click 'Set Token' above and paste a fresh ghp_ token.");
-        }
-        throw new Error(data.message || "APK upload failed");
-      }
-      return ["https:/", "raw." + "githubusercontent.com", GITHUB_OWNER, GITHUB_REPO, "main", filePath].join("/");
-    }
-
     auth.onAuthStateChanged(user => {
       document.getElementById("loginCard").classList.toggle("hidden", Boolean(user));
       document.getElementById("consoleArea").classList.toggle("hidden", !user);
-      if (user) { getGitHubToken(false); loadApps(); }
+      if (user) loadApps();
     });
 
     document.getElementById("loginForm").onsubmit = async e => {
       e.preventDefault();
-      try { await auth.signInWithEmailAndPassword(email.value.trim(), password.value); }
-      catch (err) { alert(err.message); }
+      try {
+        await auth.signInWithEmailAndPassword(
+          document.getElementById("email").value.trim(),
+          document.getElementById("password").value
+        );
+      } catch (err) { alert(err.message); }
     };
 
     document.getElementById("logoutBtn").onclick = () => auth.signOut();
 
     document.getElementById("publishForm").onsubmit = async e => {
       e.preventDefault();
-      const token = getGitHubToken(false);
-      if (!token) { status.textContent = "Error: Click 'Set Token' above first."; return; }
-
       submitBtn.disabled = true;
       try {
-        const appName = document.getElementById("name").value.trim();
-        const version = document.getElementById("version").value.trim();
         const shotFiles = Array.from(document.getElementById("screenshotFiles").files);
         const initDownloads = Number(document.getElementById("initDownloads").value) || 0;
         const initRating = Number(document.getElementById("initRating").value) || 5;
         const initRevCount = Number(document.getElementById("initRevCount").value) || 1;
 
-        status.textContent = "1/3 Uploading Logo, Poster & Screenshots...";
+        status.textContent = "1/2 Uploading Logo, Poster & Screenshots...";
         const [iconUrl, posterUrl, shotUrls] = await Promise.all([
           uploadImageToCloudinary(document.getElementById("iconFile").files[0]),
           uploadImageToCloudinary(document.getElementById("posterFile").files[0]),
           Promise.all(shotFiles.map(f => uploadImageToCloudinary(f)))
         ]);
 
-        status.textContent = "2/3 Uploading APK (" + document.getElementById("size").value + ")...";
-        const apkUrl = await uploadApkToGitHub(document.getElementById("apkFile").files[0], appName, version, token);
-
-        status.textContent = "3/3 Publishing to GenZ Play...";
+        status.textContent = "2/2 Publishing App Live...";
         await db.collection("apps").add({
-          name: appName,
+          name: document.getElementById("name").value.trim(),
           packageName: document.getElementById("packageName").value.trim(),
           developer: document.getElementById("developer").value.trim(),
-          version: version,
+          version: document.getElementById("version").value.trim(),
           size: document.getElementById("size").value.trim(),
           category: document.getElementById("category").value,
           isSponsored: document.getElementById("isSponsored").checked,
           iconUrl,
           posterUrl,
-          apkUrl,
+          apkUrl: document.getElementById("apkUrl").value.trim(),
           screenshots: shotUrls.join(","),
           description: document.getElementById("description").value.trim(),
           downloads: initDownloads,
@@ -284,7 +218,7 @@
         });
 
         document.getElementById("publishForm").reset();
-        status.textContent = "✓ Published Live!";
+        status.textContent = "✓ Published Live on GenZ App Store!";
         loadApps();
       } catch (err) {
         status.textContent = "Error: " + err.message;
@@ -331,12 +265,12 @@
 
           <div style="display:flex; gap:8px; margin-top:4px; flex-wrap:wrap;">
             <button type="button" class="btn-blue save-stats-btn">Save Numbers</button>
-            <button type="button" class="btn-small add-rev-btn">+ Add Custom Review</button>
-            <button type="button" class="btn-red del-btn">Delete App</button>
+            <button type="button" class="btn-small add-rev-btn">+ Add Review</button>
+            <button type="button" class="btn-small copy-link-btn">🔗 Copy Share Link</button>
+            <button type="button" class="btn-red del-btn">Delete</button>
           </div>
         `;
 
-        // Save Manual Downloads, Rating, Review Count & Sponsored Status
         card.querySelector(".save-stats-btn").onclick = async () => {
           const newDl = Number(card.querySelector(".ed-dl").value) || 0;
           const newRt = Math.min(5, Math.max(1, Number(card.querySelector(".ed-rt").value) || 5));
@@ -349,33 +283,29 @@
             ratingCount: newRc,
             isSponsored: isSp
           });
-          status.textContent = `✓ Updated ${data.name}: ${newDl}+ Downloads, ${newRt}★ (${newRc} reviews)`;
+          status.textContent = `✓ Updated ${data.name}: ${newDl}+ Downloads, ${newRt}★`;
         };
 
-        // Add Custom Review Directly from Admin
         card.querySelector(".add-rev-btn").onclick = async () => {
-          const rUser = prompt("Reviewer Name (e.g. Aman Sharma):");
+          const rUser = prompt("Reviewer Name:");
           if (!rUser) return;
           const rStars = Math.min(5, Math.max(1, Number(prompt("Stars (1 to 5):", "5")) || 5));
-          const rText = prompt("Review Comment (e.g. Best ad-free music app!):");
+          const rText = prompt("Review Comment:");
           if (!rText) return;
 
           const appRef = db.collection("apps").doc(d.id);
-          await appRef.collection("reviews").add({
-            user: rUser.trim(),
-            stars: rStars,
-            text: rText.trim(),
-            createdAt: Date.now()
-          });
-          await appRef.update({
-            ratingSum: firebase.firestore.FieldValue.increment(rStars),
-            ratingCount: firebase.firestore.FieldValue.increment(1)
-          });
-          status.textContent = `✓ Added review by ${rUser} on ${data.name}`;
+          await appRef.collection("reviews").add({ user: rUser.trim(), stars: rStars, text: rText.trim(), createdAt: Date.now() });
+          await appRef.update({ ratingSum: firebase.firestore.FieldValue.increment(rStars), ratingCount: firebase.firestore.FieldValue.increment(1) });
+          status.textContent = `✓ Review added on ${data.name}`;
           loadApps();
         };
 
-        // Delete App
+        card.querySelector(".copy-link-btn").onclick = async () => {
+          const link = `${location.origin}/?app=${encodeURIComponent(d.id)}`;
+          await navigator.clipboard.writeText(link);
+          status.textContent = `✓ Copied share link: ${link}`;
+        };
+
         card.querySelector(".del-btn").onclick = async () => {
           if (confirm("Delete " + data.name + "?")) {
             await db.collection("apps").doc(d.id).delete();
