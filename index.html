@@ -3,9 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GenZ Store - Apps, Games &amp; Tools</title>
-<meta name="description" content="GenZ App Store: Download official Android APKs, play instant mini-games, and manage your apps.">
+<title>GenZ App Store - Official Android APKs, Games &amp; Tools</title>
+<meta name="description" content="GenZ App Store: Download verified Android APK apps, music players, and games directly with fast downloads, ratings, and user reviews.">
+<meta name="keywords" content="GenZ App Store, GenZ Store, GenZ Play, Android APK Download, Free Android Apps, MELVI Music APK, Direct APK Store India, Latest Android Games">
+<meta name="author" content="Md Asif Ali">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vercel.app">
+
+<!-- Open Graph / Social Share Preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GenZ App Store">
+<meta property="og:title" content="GenZ App Store - Official Android APKs, Games &amp; Tools">
+<meta property="og:description" content="Download verified Android APK apps, music players, and games directly from GenZ App Store.">
+<meta property="og:url" content="https://vercel.app">
+
+<!-- Google Rich Snippet Schema (WebSite + SearchAction) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GenZ App Store",
+  "alternateName": ["GenZ Store", "GenZ Play", "genz-appstore", "GenZ APK Store"],
+  "url": "https://vercel.app",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://vercel.app{search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
@@ -75,7 +103,7 @@ img,svg{display:block;max-width:100%}
 .icon-btn{width:36px;height:36px;border:0;border-radius:50%;background:var(--tone);display:grid;place-items:center;color:var(--ink);flex:none;font-size:15px}
 .icon-btn:hover{background:var(--tone2)}
 
-/* App Icon (Fixed Square Aspect Ratio) */
+/* App Icon */
 .ico{position:relative;display:block;flex:none;width:var(--s,54px);height:var(--s,54px);min-width:var(--s,54px);min-height:var(--s,54px)}
 .face{position:relative;width:100%;height:100%;border-radius:22.5%;overflow:hidden;display:grid;place-items:center;background:#fff}
 .face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgb(255 255 255/.26),transparent 46%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 1px rgb(255 255 255/.55),inset 0 0 0 .5px rgb(0 0 0/.12);pointer-events:none}
@@ -526,6 +554,9 @@ img,svg{display:block;max-width:100%}
       }
     });
     if (tabName === "myapps") renderMyApps();
+    if (tabName !== "detail") {
+      document.title = "GenZ App Store - Official Android APKs, Games & Tools";
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
@@ -596,6 +627,10 @@ img,svg{display:block;max-width:100%}
     const item = allApps.find(x => x.id === id);
     if (!item) return;
     currentApp = item;
+    document.title = `${item.name} APK Download (v${item.version}) - GenZ App Store`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && item.description) metaDesc.setAttribute("content", item.description.slice(0, 155));
+
     document.getElementById("dIcon").src = safeUrl(item.iconUrl);
     document.getElementById("dName").textContent = item.name;
     document.getElementById("dDev").textContent = item.developer || "Md Asif Ali";
@@ -747,12 +782,54 @@ img,svg{display:block;max-width:100%}
   };
   document.getElementById("swZero").onclick = () => { clearInterval(swTimer); swTimer = null; swMs = 0; document.getElementById("swTime").textContent = "00:00.0"; };
 
+  // Inject Dynamic Google SoftwareApplication Schema for Every Live App
+  function injectAppsSchema(apps) {
+    const ldScript = document.createElement("script");
+    ldScript.type = "application/ld+json";
+    ldScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "GenZ App Store Applications",
+      "itemListElement": apps.map((a, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "url": `${location.origin}/?app=${encodeURIComponent(a.id)}`,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": a.name,
+          "operatingSystem": "ANDROID",
+          "applicationCategory": a.category || "Application",
+          "softwareVersion": a.version || "1.0",
+          "fileSize": a.size || "",
+          "author": { "@type": "Person", "name": a.developer || "Md Asif Ali" },
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": a.ratingCount ? (a.ratingSum / a.ratingCount).toFixed(1) : "5.0",
+            "ratingCount": String(a.ratingCount || 1)
+          }
+        }
+      }))
+    });
+    document.head.appendChild(ldScript);
+  }
+
   db.collection("apps").orderBy("createdAt", "desc").get().then(snap => {
     allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     buildWallpaper(allApps);
     renderStore();
-    const sharedId = new URLSearchParams(location.search).get("app");
-    if (sharedId) openAppDetail(sharedId);
+    injectAppsSchema(allApps);
+
+    const params = new URLSearchParams(location.search);
+    const sharedId = params.get("app");
+    const qParam = params.get("q");
+    if (sharedId) {
+      openAppDetail(sharedId);
+    } else if (qParam) {
+      spot.showModal();
+      spotInput.value = qParam;
+      renderSpot(qParam);
+    }
   });
 </script>
 </body>
