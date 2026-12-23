@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi-Latn" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GenZ Store - Apps, Games &amp; Tools</title>
-<meta name="description" content="GenZ App Store: apni web apps, APK aur HTML apps ek jagah rakho, install karo aur chalao.">
+<meta name="description" content="GenZ App Store: Download official Android APKs, play instant mini-games, and manage your apps.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Latin","Anek Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Latin",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{list-style:none;padding:0}
 a{color:inherit;text-decoration:none}
@@ -137,7 +137,7 @@ img,svg{display:block;max-width:100%}
 .w-b small{color:var(--mute);font-size:13.5px}
 .w-in{width:100%;min-width:0;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--field);margin-bottom:6px;font-size:14px}
 
-/* Meri Apps Home Screen Board */
+/* My Apps Home Screen Board */
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:20px 8px;padding:8px 0 14px}
 .board li{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;cursor:pointer;min-width:0}
 .board .ico{--s:64px}
@@ -146,7 +146,7 @@ img,svg{display:block;max-width:100%}
 @keyframes jig{from{rotate:-1.7deg}to{rotate:1.7deg}}
 .t-del{position:absolute;z-index:2;left:4px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:12px}
 
-/* Detail View (Fixed Square Icon + Clickable Screenshots) */
+/* Detail View */
 .d-id{display:flex;align-items:center;gap:16px;min-width:0}
 .d-id .ico{--s:clamp(82px,14vw,112px)}
 .d-info{min-width:0;flex:1}
@@ -234,16 +234,16 @@ img,svg{display:block;max-width:100%}
       <nav class="nav-top">
         <button data-tab="store" aria-current="page">Store</button>
         <button data-tab="games">Games</button>
-        <button data-tab="myapps">Meri apps</button>
+        <button data-tab="myapps">My Apps</button>
       </nav>
 
       <button class="search" id="openSpotBtn" type="button">
-        <span>Dhoondo ya likho</span>
+        <span>Search apps &amp; games...</span>
         <kbd>Ctrl K</kbd>
       </button>
 
-      <a class="btn btn-soft btn-sm add-top" href="/admin.html">+ App add karo</a>
-      <button class="avatar" id="openSetBtn" title="Glass Settings">M</button>
+      <a class="btn btn-soft btn-sm add-top" href="/admin.html">+ Publish App</a>
+      <button class="avatar" id="openSetBtn" title="Glass &amp; Theme Settings">G</button>
     </div>
   </div>
 </header>
@@ -253,7 +253,7 @@ img,svg{display:block;max-width:100%}
   <section id="tab-store">
     <div class="chips gl">
       <div id="catChips">
-        <button data-cat="All" aria-current="true">Sabhi</button>
+        <button data-cat="All" aria-current="true">All</button>
         <button data-cat="Music">Music</button>
         <button data-cat="Games">Games</button>
         <button data-cat="Apps">Apps</button>
@@ -276,7 +276,7 @@ img,svg{display:block;max-width:100%}
   <!-- TAB 2: GAMES & TOOLS -->
   <section id="tab-games" hidden>
     <div class="sheet gl">
-      <div class="head"><h2>Khelo aur Rozmarra Tools</h2></div>
+      <div class="head"><h2>Instant Mini-Games &amp; Daily Tools</h2></div>
       <div class="wids">
         <div class="wid gl">
           <div class="w-h">⚡ Speed Tap</div>
@@ -288,20 +288,20 @@ img,svg{display:block;max-width:100%}
         </div>
 
         <div class="wid gl">
-          <div class="w-h">₹ Budget</div>
-          <div class="w-b"><b id="bTotal">₹0</b><small id="bLast">Khana • Safar • Ghar</small></div>
+          <div class="w-h">₹ Expense Tracker</div>
+          <div class="w-b"><b id="bTotal">₹0</b><small id="bLast">Food • Travel • Home • Fun</small></div>
           <div style="display:flex;gap:6px;margin-top:8px;">
-            <select id="bCat" class="w-in" style="margin:0;"><option>Khana</option><option>Safar</option><option>Ghar</option><option>Shauk</option></select>
+            <select id="bCat" class="w-in" style="margin:0;"><option>Food</option><option>Travel</option><option>Home</option><option>Fun</option></select>
             <input id="bVal" type="number" class="w-in" placeholder="₹" style="margin:0;width:76px;">
             <button class="btn btn-fill btn-sm" id="bAddBtn">Add</button>
           </div>
         </div>
 
         <div class="wid gl">
-          <div class="w-h">🎲 Parchi</div>
-          <div class="w-b"><b id="pRes">Khelo</b><small id="pScore">Aap: 0 • Phone: 0</small></div>
+          <div class="w-h">🎲 Number Duel</div>
+          <div class="w-b"><b id="pRes">Ready</b><small id="pScore">You: 0 • CPU: 0</small></div>
           <div style="display:flex;gap:8px;margin-top:10px;">
-            <button class="btn btn-fill btn-sm" id="pPlayBtn">Nayi parchi</button>
+            <button class="btn btn-fill btn-sm" id="pPlayBtn">Draw Card</button>
             <button class="btn btn-sm" id="pResetBtn">Reset</button>
           </div>
         </div>
@@ -318,20 +318,20 @@ img,svg{display:block;max-width:100%}
     </div>
   </section>
 
-  <!-- TAB 3: MERI APPS -->
+  <!-- TAB 3: MY APPS -->
   <section id="tab-myapps" hidden>
     <div class="sheet gl">
       <div class="head">
-        <h2>Meri apps</h2>
+        <h2>My Apps</h2>
         <button class="btn btn-sm" id="jigToggleBtn">Edit Icons</button>
       </div>
       <ul class="board" id="myBoard"></ul>
     </div>
   </section>
 
-  <!-- APP DETAIL VIEW (Window button removed, Square Icon fixed, Clickable Screenshots) -->
+  <!-- APP DETAIL VIEW -->
   <section id="tab-detail" hidden>
-    <button class="btn btn-sm gl" style="margin-top:14px;" onclick="switchTab('store')">← Wapas Store</button>
+    <button class="btn btn-sm gl" style="margin-top:14px;" onclick="switchTab('store')">← Back to Store</button>
     <div class="sheet gl">
       <div class="d-id">
         <div class="ico"><div class="face"><img id="dIcon" src="" alt="App Icon"></div></div>
@@ -363,8 +363,8 @@ img,svg{display:block;max-width:100%}
         <div class="stars" id="dStars">
           <button data-v="1">1★</button><button data-v="2">2★</button><button data-v="3">3★</button><button data-v="4">4★</button><button data-v="5" class="on">5★</button>
         </div>
-        <input id="rName" class="w-in" placeholder="Aapka naam">
-        <input id="rMsg" class="w-in" placeholder="Review likhein...">
+        <input id="rName" class="w-in" placeholder="Your name">
+        <input id="rMsg" class="w-in" placeholder="Write a review...">
         <button class="btn btn-fill btn-sm" id="rPostBtn">Post Review</button>
         <div id="rList" style="margin-top:12px;"></div>
       </div>
@@ -376,9 +376,9 @@ img,svg{display:block;max-width:100%}
 <div id="imgViewer" onclick="if(event.target.id==='imgViewer')closeLightbox()">
   <img id="ivImg" src="" alt="Full Screenshot">
   <div class="iv-bar">
-    <button class="iv-btn" id="ivPrev">← Pichhla</button>
-    <button class="iv-btn" onclick="closeLightbox()">✕ Band Karein</button>
-    <button class="iv-btn" id="ivNext">Agla →</button>
+    <button class="iv-btn" id="ivPrev">← Previous</button>
+    <button class="iv-btn" onclick="closeLightbox()">✕ Close</button>
+    <button class="iv-btn" id="ivNext">Next →</button>
   </div>
 </div>
 
@@ -387,8 +387,8 @@ img,svg{display:block;max-width:100%}
   <div class="lens" id="navLens"></div>
   <button data-tab="store" data-idx="0" aria-current="page">Store</button>
   <button data-tab="games" data-idx="1">Games</button>
-  <button data-tab="myapps" data-idx="2">Meri apps</button>
-  <button onclick="location.href='/admin.html'" data-idx="3">Add karo</button>
+  <button data-tab="myapps" data-idx="2">My Apps</button>
+  <button onclick="location.href='/admin.html'" data-idx="3">Console</button>
 </nav>
 
 <div id="toast" class="gl"></div>
@@ -396,13 +396,13 @@ img,svg{display:block;max-width:100%}
 <!-- Ctrl+K Search -->
 <dialog id="spot" class="gl">
   <div class="sp-in">
-    <input id="spotInput" type="search" placeholder="App ya game dhoondo...">
+    <input id="spotInput" type="search" placeholder="Search apps or games...">
     <button class="btn btn-sm" onclick="document.getElementById('spot').close()">Esc</button>
   </div>
   <ul id="spL"></ul>
 </dialog>
 
-<!-- Glass Settings (Default: Day / Light, Opacity 0.48, Blur 14px) -->
+<!-- Glass Settings -->
 <dialog id="setDlg" class="gl">
   <div style="padding:20px;">
     <div class="head"><h2>Glass &amp; Theme Settings</h2><button class="icon-btn" onclick="document.getElementById('setDlg').close()">✕</button></div>
@@ -413,8 +413,8 @@ img,svg{display:block;max-width:100%}
           <option value="dark">Dark Frosted Glass</option>
         </select>
       </label>
-      <label>Glass Safedi (Opacity): <input id="gaRange" type="range" min="0.30" max="0.95" step="0.02" value="0.48" style="width:100%;"></label>
-      <label>Glass Blur (Dhundhlapan): <input id="gbRange" type="range" min="4" max="36" step="2" value="14" style="width:100%;"></label>
+      <label>Glass Opacity: <input id="gaRange" type="range" min="0.30" max="0.95" step="0.02" value="0.48" style="width:100%;"></label>
+      <label>Glass Blur: <input id="gbRange" type="range" min="4" max="36" step="2" value="14" style="width:100%;"></label>
     </div>
   </div>
 </dialog>
@@ -439,7 +439,6 @@ img,svg{display:block;max-width:100%}
   function safeUrl(u = "") { return /^https:\/\//i.test(u.trim()) ? u.trim() : ""; }
   function ratingTxt(a) { return a.ratingCount ? (a.ratingSum / a.ratingCount).toFixed(1) + " ★" : "5.0 ★"; }
 
-  // Play Store Number Formatter (1000 -> 1K+, 10000 -> 10K+, 1000000 -> 1M+, 10000000 -> 10M+)
   function formatDownloads(num) {
     const n = Number(num) || 0;
     if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace(/\.0$/, "") + "B+";
@@ -456,7 +455,6 @@ img,svg{display:block;max-width:100%}
     t._tm = setTimeout(() => t.classList.remove("on"), 2400);
   }
 
-  // Screenshot Lightbox Functions
   window.openLightbox = idx => {
     if (!currentShots.length) return;
     currentShotIdx = (idx + currentShots.length) % currentShots.length;
@@ -473,7 +471,6 @@ img,svg{display:block;max-width:100%}
     if (e.key === "ArrowRight") openLightbox(currentShotIdx + 1);
   });
 
-  // Share Direct App Link
   window.shareAppById = async id => {
     const item = allApps.find(a => a.id === id);
     if (!item) return;
@@ -488,7 +485,7 @@ img,svg{display:block;max-width:100%}
         await navigator.share(shareData);
       } else {
         await navigator.clipboard.writeText(shareUrl);
-        showToast("✓ App link copied! Ab kahin bhi paste karein.");
+        showToast("✓ App link copied to clipboard!");
       }
     } catch (e) {
       try {
@@ -574,7 +571,7 @@ img,svg{display:block;max-width:100%}
     }).join("");
 
     const rows = document.getElementById("storeRows");
-    if (!list.length) { rows.innerHTML = "<p style='color:var(--mute);'>Is category mein abhi koi app nahi hai.</p>"; return; }
+    if (!list.length) { rows.innerHTML = "<p style='color:var(--mute);'>No apps found in this category.</p>"; return; }
     rows.innerHTML = list.map((item, idx) => `
       <div class="row">
         <span class="rank">${idx + 1}</span>
@@ -624,7 +621,7 @@ img,svg{display:block;max-width:100%}
   async function loadReviews(id) {
     const box = document.getElementById("rList");
     const snap = await db.collection("apps").doc(id).collection("reviews").orderBy("createdAt", "desc").limit(15).get();
-    box.innerHTML = snap.empty ? "<p style='font-size:14px;color:var(--mute);'>Abhi koi review nahi hai.</p>" :
+    box.innerHTML = snap.empty ? "<p style='font-size:14px;color:var(--mute);'>No reviews yet. Be the first to rate!</p>" :
       snap.docs.map(d => {
         const r = d.data();
         return `<div style="padding:10px 0;border-bottom:1px solid var(--line);"><strong>${esc(r.user)}</strong> • <span style="color:var(--acc);">${"★".repeat(r.stars || 5)}</span><p style="font-size:14px;color:var(--mute);">${esc(r.text)}</p></div>`;
@@ -659,7 +656,7 @@ img,svg{display:block;max-width:100%}
     const mine = allApps.filter(a => ids.includes(a.id));
     const board = document.getElementById("myBoard");
     board.classList.toggle("jig", jigMode);
-    if (!mine.length) { board.innerHTML = "<p style='color:var(--mute);grid-column:1/-1;'>Aapne abhi tak koi app install nahi kiya hai.</p>"; return; }
+    if (!mine.length) { board.innerHTML = "<p style='color:var(--mute);grid-column:1/-1;'>You haven't installed any apps yet.</p>"; return; }
     board.innerHTML = mine.map(a => `
       <li onclick="if(!jigMode)openAppDetail('${a.id}')">
         ${jigMode ? `<button class="t-del" onclick="event.stopPropagation();removeMyApp('${a.id}')">✕</button>` : ""}
@@ -696,7 +693,7 @@ img,svg{display:block;max-width:100%}
         <div class="ico" style="--s:40px"><div class="face"><img src="${esc(safeUrl(a.iconUrl))}"></div></div>
         <div style="min-width:0;flex:1;"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(a.name)}</b><small style="color:var(--mute);">${esc(a.category)} • ${esc(a.size)}</small></div>
       </li>
-    `).join("") || "<li style='color:var(--mute);'>Koi app nahi mila</li>";
+    `).join("") || "<li style='color:var(--mute);'>No apps found</li>";
   }
   document.getElementById("openSpotBtn").onclick = () => { spot.showModal(); renderSpot(); spotInput.focus(); };
   spotInput.oninput = () => renderSpot(spotInput.value);
@@ -724,19 +721,19 @@ img,svg{display:block;max-width:100%}
     if (!val) return;
     bTotal += val;
     document.getElementById("bTotal").textContent = "₹" + bTotal;
-    document.getElementById("bLast").textContent = `${document.getElementById("bCat").value}: ₹${val} joda gaya`;
+    document.getElementById("bLast").textContent = `${document.getElementById("bCat").value}: ₹${val} added`;
     document.getElementById("bVal").value = "";
   };
 
   let pYou = 0, pCpu = 0;
   document.getElementById("pPlayBtn").onclick = () => {
     const a = Math.ceil(Math.random() * 10), b = Math.ceil(Math.random() * 10);
-    if (a > b) { pYou++; document.getElementById("pRes").textContent = `Aap jeete (${a} vs ${b})`; }
-    else if (b > a) { pCpu++; document.getElementById("pRes").textContent = `Phone jeeta (${a} vs ${b})`; }
-    else { document.getElementById("pRes").textContent = `Barabar (${a} vs ${b})`; }
-    document.getElementById("pScore").textContent = `Aap: ${pYou} • Phone: ${pCpu}`;
+    if (a > b) { pYou++; document.getElementById("pRes").textContent = `You Win (${a} vs ${b})`; }
+    else if (b > a) { pCpu++; document.getElementById("pRes").textContent = `CPU Wins (${a} vs ${b})`; }
+    else { document.getElementById("pRes").textContent = `Draw (${a} vs ${b})`; }
+    document.getElementById("pScore").textContent = `You: ${pYou} • CPU: ${pCpu}`;
   };
-  document.getElementById("pResetBtn").onclick = () => { pYou = 0; pCpu = 0; document.getElementById("pRes").textContent = "Khelo"; document.getElementById("pScore").textContent = "Aap: 0 • Phone: 0"; };
+  document.getElementById("pResetBtn").onclick = () => { pYou = 0; pCpu = 0; document.getElementById("pRes").textContent = "Ready"; document.getElementById("pScore").textContent = "You: 0 • CPU: 0"; };
 
   let swTimer = null, swMs = 0;
   document.getElementById("swToggle").onclick = () => {
